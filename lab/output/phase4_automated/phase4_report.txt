@@ -1,0 +1,169 @@
+=======================================================
+PHASE 4 — AUTOMATED SCAN RESULTS
+Tools: mobsfscan v0.4.5, apkleaks v2.6.3
+Target: /mnt/d/apk/lab/apks/target.apk
+Date: 2025-03-02
+=======================================================
+
+-----------------------------------------------------------
+TOOL: mobsfscan v0.4.5
+Input: JADX decompiled sources
+Command: /opt/mobsf-env/bin/mobsfscan /mnt/d/apk/lab/decompiled/target_jadx/sources/
+         --json -o output/phase4_automated/mobsfscan_results.json
+-----------------------------------------------------------
+
+SUMMARY: 11 rule hits (1 ERROR, 3 WARNING, 7 INFO)
+
+=== ERROR (1) ===
+
+[RULE] accept_self_signed_certificate
+  Severity : ERROR
+  CWE      : CWE-295: Improper Certificate Validation
+  OWASP    : M3 — Insecure Communication
+  Desc     : Insecure SSL implementation — trusting all certs / accepting self-signed certs.
+             App is vulnerable to MITM attacks.
+  Location : com/mwr/example/sieve/NetBackupHandler.java : lines [53-56]
+  Evidence : @Override // javax.net.ssl.X509TrustManager
+             public X509Certificate[] getAcceptedIssuers() { return null; }
+             // checkServerTrusted() body is empty — no validation performed
+
+=== WARNING (3) ===
+
+[RULE] hardcoded_api_key
+  Severity : WARNING
+  CWE      : CWE-798: Use of Hard-coded Credentials
+  OWASP    : M9 — Reverse Engineering
+  Desc     : A hardcoded key/token is identified in source code.
+  Occurrences: 8
+  Locations:
+    com/mwr/example/sieve/CryptoService.java:[17]
+      public static final String KEY = "com.mwr.example.sieve.KEY";
+    com/mwr/example/sieve/Manifest.java:[7]
+      public static final String READ_KEYS = "com.mwr.example.sieve.READ_KEYS";
+    com/mwr/example/sieve/Manifest.java:[8]
+      public static final String WRITE_KEYS = "com.mwr.example.sieve.WRITE_KEYS";
+    (+ 5 more occurrences in AuthService, CryptoService, MainLoginActivity, PWList)
+
+[RULE] hardcoded_password
+  Severity : WARNING
+  CWE      : CWE-798: Use of Hard-coded Credentials
+  OWASP    : M9 — Reverse Engineering
+  Desc     : A hardcoded password constant is identified.
+  Occurrences: 9
+  Locations:
+    com/mwr/example/sieve/AuthService.java:[31]
+      public static final String PASSWORD = "com.mwr.example.sieve.PASSWORD";
+    com/mwr/example/sieve/CryptoService.java:[20]
+      public static final String PASSWORD = "com.mwr.example.sieve.PASSWORD";
+    com/mwr/example/sieve/MainLoginActivity.java:[27]
+      public static final String PASSWORD = "com.mwr.example.sieve.PASSWORD";
+    (+ 6 more occurrences)
+
+[RULE] hardcoded_username
+  Severity : WARNING
+  CWE      : CWE-798: Use of Hard-coded Credentials
+  OWASP    : M9 — Reverse Engineering
+  Desc     : A hardcoded username constant is identified.
+  Occurrences: 2 (1 false positive in support library)
+  Locations:
+    com/mwr/example/sieve/PWTable.java:[11]
+      public static final String COLUMN_NAME_USERNAME = "username";
+
+=== INFO (7) ===
+
+[RULE] android_logging
+  Severity : INFO
+  CWE      : CWE-532: Insertion of Sensitive Information into Log File
+  OWASP    : M1 — Improper Platform Usage
+  Desc     : App logs information — ensure no sensitive data is logged.
+  Occurrences: 102 (app + support library)
+  Notable:
+    MainLoginActivity.java — Log.d(TAG, "String entered: " + workingPassword);
+    MainLoginActivity.java — Log.d(TAG, "user has entered a pin: " + workingPIN);
+
+[RULE] android_certificate_pinning
+  Severity : INFO — MISSING CONTROL
+  CWE      : CWE-295: Improper Certificate Validation
+  OWASP    : M3 — Insecure Communication
+  Desc     : App does not implement TLS/SSL certificate or public key pinning.
+
+[RULE] android_certificate_transparency
+  Severity : INFO — MISSING CONTROL
+  CWE      : CWE-295: Improper Certificate Validation
+  Desc     : App does not enforce TLS Certificate Transparency.
+
+[RULE] android_detect_tapjacking
+  Severity : INFO — MISSING CONTROL
+  CWE      : CWE-200: Information Exposure
+  OWASP    : M1 — Improper Platform Usage
+  Desc     : No protection against tapjacking attacks.
+
+[RULE] android_prevent_screenshot
+  Severity : INFO — MISSING CONTROL
+  CWE      : CWE-200: Information Exposure
+  OWASP    : M2 — Insecure Data Storage
+  Desc     : App does not prevent screenshots via Recent Task History.
+
+[RULE] android_root_detection
+  Severity : INFO — MISSING CONTROL
+  CWE      : CWE-919: Weaknesses in Mobile Applications
+  OWASP    : M8 — Code Tampering
+  Desc     : App has no root detection. Sensitive apps running on rooted devices risk data exposure.
+
+[RULE] android_safetynet_api
+  Severity : INFO — MISSING CONTROL
+  CWE      : CWE-353: Missing Support for Integrity Check
+  OWASP    : M8 — Code Tampering
+  Desc     : App does not use SafetyNet Attestation API for device integrity checking.
+
+-----------------------------------------------------------
+TOOL: apkleaks v2.6.3
+Input: /mnt/d/apk/lab/apks/target.apk (binary APK)
+Command: /opt/mobsf-env/bin/apkleaks -f target.apk -o apkleaks_results.json --json
+-----------------------------------------------------------
+
+[IP_Address]
+  10.0.2.2  (Android emulator loopback — dev/staging endpoint)
+
+[LinkFinder — Internal URIs/Endpoints]
+  /Keys
+  content://com.mwr.example.sieve.DBContentProvider/Keys
+  content://com.mwr.example.sieve.DBContentProvider/Passwords
+  content://com.mwr.example.sieve.FileBackupProvider
+  http://schemas.android.com/apk/res/android   (XML namespace — benign)
+  http://xmlpull.org/v1/doc/features.html#process-namespaces  (XML parser — benign)
+
+=======================================================
+COMPARISON: MANUAL FINDINGS vs AUTOMATED SCAN
+=======================================================
+
+| Vulnerability                        | Manual | mobsfscan | apkleaks | Notes                          |
+|--------------------------------------|:------:|:---------:|:--------:|-------------------------------|
+| Debuggable flag                      |  YES   |    NO     |    NO    | Manifest-level, needs aapt     |
+| AllowBackup flag                     |  YES   |    NO     |    NO    | Manifest-level check           |
+| Insecure SSL (empty checkServerTrust)|  YES   |    YES    |    NO    | CWE-295, OWASP M3              |
+| No SSL/cert pinning                  |  YES   |    YES    |    NO    | INFO level rule                |
+| No root detection                    |  YES   |    YES    |    NO    | INFO level rule                |
+| Hardcoded credentials/keys           |  YES   |    YES    |    NO    | 17 occurrences flagged         |
+| Password/PIN logged to Logcat        |  YES   |    YES    |    NO    | 102 logging hits               |
+| SQL injection (ContentProvider)      |  YES   |    NO     |    NO    | Pattern not in mobsfscan rules |
+| Arbitrary file read (FileBackupProv) |  YES   |    NO     |    NO    | Logic issue, not static pattern|
+| Exported components (no auth)        |  YES   |    NO     |    NO    | Manifest-level check only      |
+| Plain IPC (password in Intent)       |  YES   |    NO     |    NO    | Data-flow analysis needed      |
+| Hardcoded IP 10.0.2.2                |  YES   |    NO     |    YES   | Found by apkleaks              |
+| Internal content:// URIs exposed     |  YES   |    NO     |    YES   | Found by apkleaks              |
+| No tapjacking protection             |  NO    |    YES    |    NO    | Additional finding by tool     |
+| No screenshot prevention             |  NO    |    YES    |    NO    | Additional finding by tool     |
+| No SafetyNet attestation             |  NO    |    YES    |    NO    | Additional finding by tool     |
+
+Automated scan caught: 7/12 manual findings (58%)
+Additional findings: 3 new (tapjacking, screenshot, SafetyNet)
+Manual review advantage: SQL injection, file read, exported component auth,
+                         plain IPC — all require logic-level review
+
+=======================================================
+OUTPUT FILES
+=======================================================
+mobsfscan_results.json  — 79KB raw JSON, 11 rules, all occurrences with line numbers
+apkleaks_results.json   — 691B JSON, IP + content URI leaks
+phase4_report.txt       — This file (human-readable summary)

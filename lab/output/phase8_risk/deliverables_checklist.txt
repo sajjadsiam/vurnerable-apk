@@ -1,0 +1,29 @@
+=== DELIVERABLES CHECKLIST ===
+[OK]      decompiled/target_full
+[OK]      decompiled/target_jadx
+[OK]      decompiled/modified_jadx
+[OK]      output/phase1_recon/AndroidManifest.xml
+[OK]      output/phase1_recon/metadata.txt
+[OK]      output/phase1_recon/exported_components.txt
+[OK]      output/phase1_recon/certificate_info.txt
+[OK]      output/phase1_recon/security_flags.txt
+[OK]      output/phase2_decompile/hardcoded_secrets.txt
+[OK]      output/phase2_decompile/insecure_crypto.txt
+[OK]      output/phase2_decompile/ssl_pinning.txt
+[OK]      output/phase2_decompile/root_detection.txt
+[OK]      output/phase3_malware/ioc_list.txt
+[OK]      output/phase3_malware/malware_storage_leakage.txt
+[OK]      output/phase4_automated/mobsfscan_results.json
+[OK]      output/phase4_automated/apkleaks_results.json
+[OK]      output/phase5_tamper/shortlogin_bypass.diff
+[OK]      output/phase5_tamper/signature_verify.txt
+[OK]      output/phase6_testing/bypass_comparison.txt
+[OK]      output/phase6_testing/cert_comparison.txt
+[OK]      output/phase7_architecture/security_controls.txt
+[OK]      output/phase8_risk/risk_register.txt
+[OK]      modified/target_modified_unsigned.apk
+[OK]      signed/target_modified_signed.apk
+[OK]      test_keystore.jks
+[OK]      apks/target.apk
+
+Result: 26 present, 0 missing

@@ -1,0 +1,3 @@
+=== [2] Native Libraries (.so) ===
+decompiled/target_full/lib/armeabi/libdecrypt.so
+decompiled/target_full/lib/armeabi/libencrypt.so

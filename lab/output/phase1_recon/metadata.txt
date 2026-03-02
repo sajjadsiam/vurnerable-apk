@@ -1,0 +1,5 @@
+=== [1] Basic Package Metadata ===
+package: name='com.mwr.example.sieve' versionCode='1' versionName='1.0'
+targetSdkVersion:'17'
+application-label:'Sieve'
+launchable-activity: name='com.mwr.example.sieve.MainLoginActivity'  label='Sieve' icon=''

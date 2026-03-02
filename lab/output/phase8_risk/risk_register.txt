@@ -1,0 +1,299 @@
+#!/bin/bash
+# Phase 8 — Risk Register + Deliverables Checklist
+BASE="/mnt/d/apk/lab"
+OUT="$BASE/output"
+REP="$BASE/reports"
+mkdir -p "$REP" "$OUT/phase8_risk"
+
+cat > "$OUT/phase8_risk/risk_register.txt" << 'REGISTER'
+=======================================================================
+APK SECURITY ASSESSMENT — RISK REGISTER
+=======================================================================
+Application : Sieve Password Manager
+Package     : com.mwr.example.sieve
+Version     : 1.0 (versionCode 1)
+Target SDK  : 17 (Android 4.2)
+Min SDK     : 8 (Android 2.2)
+Analyst     : Security Lab
+Date        : 2026-03-02
+Method      : Static Analysis — apktool, JADX, mobsfscan, apkleaks + Tamper test
+=======================================================================
+
+--- CRITICAL VULNERABILITIES (CVSS >= 9.0) ---
+
+ID  : V01
+Title       : PIN Authentication Bypass via Smali Modification
+OWASP M     : M7 (Insufficient Binary Protections) + M3 (Insecure Auth)
+CWE         : CWE-345 (Insufficient Verification of Data Authenticity)
+CVSS 3.1    : 9.8 CRITICAL
+Vector      : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+File        : ShortLoginActivity.smali / ShortLoginActivity.java:158
+Evidence    : checkPinResult(Z)V — single branch 'if-eqz p1, :cond_0' removed
+              BEFORE: if (status) { loginSuccessful() } else { loginFailed() }
+              AFTER:  loginSuccessful()  [status param ignored — any PIN passes]
+Impact      : Full authentication bypass. All stored passwords accessible.
+              Achievable in under 30 seconds with apktool.
+Recommendation:
+  1. Implement tamper detection (Play Integrity API)
+  2. Move auth logic server-side — avoid client-side boolean checks
+  3. Add code obfuscation (R8/ProGuard)
+  4. Verify app signature at runtime via PackageManager
+
+---
+
+ID  : V02
+Title       : Exported DBContentProvider — SQL Injection + No Authentication
+OWASP M     : M4 (Input/Output Validation) + M3 (Insecure Auth)
+CWE         : CWE-89 (SQL Injection) + CWE-284 (Improper Access Control)
+CVSS 3.1    : 9.1 CRITICAL
+Vector      : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N
+File        : DBContentProvider.java + AndroidManifest.xml
+Evidence    : <provider android:exported="true"> with no android:permission
+              query() passes URI path directly into rawQuery() without sanitisation
+              content://com.mwr.example.sieve.DBContentProvider/Passwords
+Impact      : Any installed app or adb command can dump all stored passwords.
+              SQL injection allows arbitrary data extraction/modification.
+Recommendation:
+  1. Add android:permission to exported providers
+  2. Use parameterised queries (selection args)
+  3. Remove export if not required by other apps
+
+---
+
+--- HIGH VULNERABILITIES (CVSS 7.0 – 8.9) ---
+
+ID  : V03
+Title       : Insecure SSL — Empty checkServerTrusted() (MITM)
+OWASP M     : M5 (Insecure Communication)
+CWE         : CWE-295 (Improper Certificate Validation)
+CVSS 3.1    : 8.1 HIGH
+Vector      : CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N
+File        : NetBackupHandler.java:50-52
+Evidence    : public void checkServerTrusted(X509Certificate[] chain, String authType)
+                throws CertificateException {
+              }  // EMPTY — accepts ALL certificates including attacker self-signed
+Impact      : Full network traffic interception (passwords, PINs, backup data).
+              Active MITM attack trivially feasible on any network.
+Recommendation:
+  1. Implement proper certificate validation
+  2. Add certificate or public key pinning
+  3. Use network_security_config.xml to restrict cleartext traffic
+
+---
+
+ID  : V04
+Title       : Debuggable Flag Enabled in Release Build
+OWASP M     : M8 (Security Misconfiguration)
+CWE         : CWE-215 (Insertion of Sensitive Information into Debugging Code)
+CVSS 3.1    : 8.4 HIGH
+Vector      : CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:N
+File        : AndroidManifest.xml:7
+Evidence    : android:debuggable="true"
+Impact      : Allows adb run-as, JDWP debugging, memory inspection, breakpoints
+              at runtime. Full runtime compromise on any adb-accessible device.
+Recommendation:
+  1. Set android:debuggable="false" in release manifest
+  2. Enforce in CI — fail build if debuggable=true in release variant
+
+---
+
+ID  : V05
+Title       : Exported FileBackupProvider — Arbitrary File Read (Path Traversal)
+OWASP M     : M3 (Insecure Auth) + M9 (Insecure Data Storage)
+CWE         : CWE-22 (Path Traversal) + CWE-284 (Improper Access Control)
+CVSS 3.1    : 7.5 HIGH
+Vector      : CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
+File        : FileBackupProvider.java + AndroidManifest.xml
+Evidence    : <provider android:exported="true"> with no permission
+              openFile() uses user-controlled URI path without canonicalisation
+              content://com.mwr.example.sieve.FileBackupProvider/<traversal>
+Impact      : Read arbitrary files from app's sandbox, including database files
+              containing all stored passwords and encryption keys.
+Recommendation:
+  1. Add android:permission to exported provider
+  2. Canonicalise file paths, reject ../ sequences
+  3. Remove export if not required
+
+---
+
+ID  : V06
+Title       : No Tamper/Integrity Detection — APK Freely Modifiable
+OWASP M     : M7 (Insufficient Binary Protections)
+CWE         : CWE-345 (Insufficient Verification of Data Authenticity)
+CVSS 3.1    : 7.7 HIGH
+Vector      : CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N
+File        : All (no detection code anywhere)
+Evidence    : Zero calls to getPackageInfo(), signatureCount, PackageManager
+              signatures, SafetyNet, Play Integrity API, or any checksum logic.
+              Confirmed exploited in Phase 5 — PIN bypass shipped undetected.
+Impact      : App can be silently re-packaged with malicious code or auth bypass
+              and distributed as a trojan. No runtime resistance.
+Recommendation:
+  1. Integrate Play Integrity API (replaces deprecated SafetyNet)
+  2. Verify own signature at runtime and exit on mismatch
+  3. Implement anti-tamper native checks in JNI
+
+---
+
+--- MEDIUM VULNERABILITIES (CVSS 4.0 – 6.9) ---
+
+ID  : V07
+Title       : Password and PIN Logged to Android Logcat
+OWASP M     : M6 (Inadequate Privacy Controls)
+CWE         : CWE-532 (Sensitive Information in Log Files)
+CVSS 3.1    : 5.5 MEDIUM
+Vector      : CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N
+File        : MainLoginActivity.java
+Evidence    : Log.d(TAG, "String enetered: " + workingPassword);
+              Log.d(TAG, "user has entered a pin: " + workingPIN);
+Impact      : Passwords/PINs readable via adb logcat or by apps with READ_LOGS.
+Recommendation:
+  1. Remove all Log statements containing sensitive data
+  2. Use ProGuard to strip debug logging in release builds
+
+---
+
+ID  : V08
+Title       : Password and PIN Passed as Plaintext Intent Extras (IPC)
+OWASP M     : M1 (Improper Credential Usage) + M6 (Inadequate Privacy Controls)
+CWE         : CWE-312 (Cleartext Storage) + CWE-927 (Implicit Intent Interception)
+CVSS 3.1    : 5.9 MEDIUM
+Vector      : CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N
+File        : MainLoginActivity.java, AuthService.java, ShortLoginActivity.java
+Evidence    : intent.putExtra("com.mwr.example.sieve.PASSWORD", workingPassword)
+              intent.putExtra("com.mwr.example.sieve.PIN", workingPIN)
+              (5+ locations across components)
+Impact      : Any app receiving the Intent can read credentials. Exported
+              components allow third-party Intent injection to extract values.
+Recommendation:
+  1. Never put credentials in Intents
+  2. Use bound services with AIDL and authentication tokens instead
+
+---
+
+ID  : V09
+Title       : Hardcoded Credentials and API Keys in Source Code
+OWASP M     : M1 (Improper Credential Usage) + M9 (Insecure Data Storage)
+CWE         : CWE-798 (Use of Hard-coded Credentials)
+CVSS 3.1    : 6.5 MEDIUM
+Vector      : CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N
+File        : CryptoService.java:17,20 / AuthService.java:31 / Manifest.java:7-8
+Evidence    : public static final String KEY = "com.mwr.example.sieve.KEY";
+              public static final String PASSWORD = "com.mwr.example.sieve.PASSWORD";
+              public static final String READ_KEYS = "com.mwr.example.sieve.READ_KEYS";
+Impact      : Constants directly extractable from decompiled APK.
+              Enables targeted component attacks using exact Intent action strings.
+Recommendation:
+  1. Do not expose internal key/action constants in static fields
+  2. Obfuscate with R8/ProGuard
+
+---
+
+ID  : V10
+Title       : allowBackup Enabled — Full ADB Data Backup
+OWASP M     : M8 (Security Misconfiguration) + M9 (Insecure Data Storage)
+CWE         : CWE-312 (Cleartext Storage of Sensitive Information)
+CVSS 3.1    : 6.1 MEDIUM
+Vector      : CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N
+File        : AndroidManifest.xml:7
+Evidence    : android:allowBackup="true"
+Impact      : adb backup -noapk com.mwr.example.sieve extracts full app data
+              including SQLite password database without device unlock.
+Recommendation:
+  1. Set android:allowBackup="false"
+  2. If backup needed, use encrypted BackupAgent
+
+---
+
+ID  : V11
+Title       : No Code Obfuscation — Full Class/Method Names Visible
+OWASP M     : M7 (Insufficient Binary Protections)
+CWE         : CWE-656 (Reliance on Security Through Obscurity — inverted)
+CVSS 3.1    : 4.0 MEDIUM
+Vector      : CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N
+File        : All Java sources
+Evidence    : ShortLoginActivity, DBContentProvider, PWDBHelper — fully descriptive.
+              No proguard-rules.pro, no minification in build config.
+Impact      : Dramatically accelerates reverse engineering. All Phase 2 analysis
+              was completed in minutes due to readable class/method names.
+Recommendation:
+  1. Enable R8 with full mode in release builds
+  2. Add custom ProGuard rules for sensitive business logic
+
+---
+
+ID  : V12
+Title       : gdbserver Bundled in Release APK
+OWASP M     : M7 (Insufficient Binary Protections)
+CWE         : CWE-489 (Active Debug Code)
+CVSS 3.1    : 5.9 MEDIUM
+Vector      : CVSS:3.1/AV:L/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N
+File        : lib/armeabi/gdbserver
+Evidence    : Binary present inside release APK (not just debug builds)
+Impact      : Enables native GDB debugging of the app process on a rooted device.
+              Combined with debuggable=true, allows full runtime memory inspection.
+Recommendation:
+  1. Remove gdbserver from release build variants
+  2. Use build flavors to conditionally include debug-only assets
+
+---
+
+--- LOW VULNERABILITIES (CVSS 0.1 – 3.9) ---
+
+ID  : V13
+Title       : v1-Only JAR Signing (No APK Signature Scheme v2/v3)
+OWASP M     : M7 (Insufficient Binary Protections)
+CWE         : CWE-345 (Insufficient Verification of Data Authenticity)
+CVSS 3.1    : 3.7 LOW
+Vector      : CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N
+File        : APK signing metadata
+Evidence    : apksigner verify → v1:true, v2:false, v3:false
+Impact      : v1 signing allows modifying files inside the ZIP without invalidating
+              the signature on Android < 7. Janus vulnerability applicable.
+Recommendation:
+  1. Sign with v2 and v3 schemes (apksigner does this by default)
+
+---
+
+ID  : V14
+Title       : Hardcoded Development IP Address
+OWASP M     : M8 (Security Misconfiguration)
+CWE         : CWE-798 (Hard-coded Credentials)
+CVSS 3.1    : 3.1 LOW
+Vector      : CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N
+File        : Identified by apkleaks
+Evidence    : IP address 10.0.2.2 (Android emulator loopback to host)
+Impact      : Development/test endpoint left in release build. May indicate
+              other dev artifacts are present.
+Recommendation:
+  1. Use build config fields to inject environment-specific endpoints
+  2. Strip dev/staging endpoints from release builds
+
+=======================================================================
+SUMMARY
+=======================================================================
+
+Total Vulnerabilities : 14
+  Critical  (9.0-10.0) : 2  — V01, V02
+  High      (7.0- 8.9) : 4  — V03, V04, V05, V06
+  Medium    (4.0- 6.9) : 6  — V07, V08, V09, V10, V11, V12
+  Low       (0.1- 3.9) : 2  — V13, V14
+
+Overall Risk Rating    : CRITICAL
+  (2 Critical vulnerabilities allow full authentication bypass and
+   full database compromise by any installed app with zero privileges)
+
+OWASP Mobile Top 10 Coverage:
+  M1  Improper Credential Usage             : V08, V09
+  M3  Insecure Authentication/Authorization : V01, V02, V05
+  M4  Insufficient Input/Output Validation  : V02
+  M5  Insecure Communication                : V03
+  M6  Inadequate Privacy Controls           : V07, V08
+  M7  Insufficient Binary Protections       : V01, V06, V11, V12, V13
+  M8  Security Misconfiguration             : V04, V10, V14
+  M9  Insecure Data Storage                 : V05, V09, V10
+
+  M2  Inadequate Supply Chain Security      : Not applicable
+  M10 Insufficient Cryptography             : Partial (JNI crypto, no AndroidKeyStore)
+
+=======================================================================

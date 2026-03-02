@@ -1,0 +1,7 @@
+=== [2] All Permissions ===
+package: com.mwr.example.sieve
+uses-permission: name='android.permission.READ_EXTERNAL_STORAGE'
+uses-permission: name='android.permission.WRITE_EXTERNAL_STORAGE'
+uses-permission: name='android.permission.INTERNET'
+permission: com.mwr.example.sieve.READ_KEYS
+permission: com.mwr.example.sieve.WRITE_KEYS

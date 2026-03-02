@@ -1,0 +1,12 @@
+=== Certificate pinning implementations ===
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:15:import javax.net.ssl.KeyManager;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:16:import javax.net.ssl.SSLContext;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:17:import javax.net.ssl.TrustManager;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:18:import javax.net.ssl.X509TrustManager;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:44:        TrustManager tm = new X509TrustManager() { // from class: com.mwr.example.sieve.NetBackupHandler.1
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:45:            @Override // javax.net.ssl.X509TrustManager
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:49:            @Override // javax.net.ssl.X509TrustManager
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:50:            public void checkServerTrusted(X509Certificate[] chain, String authType) throws CertificateException {
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:53:            @Override // javax.net.ssl.X509TrustManager
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:59:            SSLContext context = SSLContext.getInstance("TLS");
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:60:            context.init(new KeyManager[0], new TrustManager[]{tm}, new SecureRandom());

@@ -1,0 +1,1590 @@
+{
+  "errors": [],
+  "mobsfscan_version": "0.4.5",
+  "results": {
+    "accept_self_signed_certificate": {
+      "files": [
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java",
+          "match_lines": [
+            53,
+            56
+          ],
+          "match_position": [
+            13,
+            14
+          ],
+          "match_string": "            @Override // javax.net.ssl.X509TrustManager\n            public X509Certificate[] getAcceptedIssuers() {\n                return null;\n            }"
+        }
+      ],
+      "metadata": {
+        "cwe": "CWE-295: Improper Certificate Validation",
+        "description": "Insecure Implementation of SSL. Trusting all the certificates or accepting self signed certificates is a critical Security Hole. This application is vulnerable to MITM attacks.",
+        "masvs": "MSTG-NETWORK-3",
+        "owasp-mobile": "M3: Insecure Communication",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05g-Testing-Network-Communication.md#testing-endpoint-identify-verification-mstg-network-3",
+        "severity": "ERROR"
+      }
+    },
+    "android_certificate_pinning": {
+      "metadata": {
+        "cwe": "CWE-295: Improper Certificate Validation",
+        "description": "This app does not use a TLS/SSL certificate or public key pinning in code to detect or prevent MITM attacks in secure communication channel. Please verify if pinning is enabled in `network_security_config.xml`.",
+        "masvs": "MSTG-NETWORK-4",
+        "owasp-mobile": "M3: Insecure Communication",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05g-Testing-Network-Communication.md#testing-custom-certificate-stores-and-certificate-pinning-mstg-network-4",
+        "severity": "INFO"
+      }
+    },
+    "android_certificate_transparency": {
+      "metadata": {
+        "cwe": "CWE-295: Improper Certificate Validation",
+        "description": "This app does not enforce TLS Certificate Transparency that helps to detect SSL certificates that have been mistakenly issued by a certificate authority or maliciously acquired from an otherwise unimpeachable certificate authority.",
+        "masvs": "MSTG-NETWORK-4",
+        "owasp-mobile": "M3: Insecure Communication",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05g-Testing-Network-Communication.md#testing-custom-certificate-stores-and-certificate-pinning-mstg-network-4",
+        "severity": "INFO"
+      }
+    },
+    "android_detect_tapjacking": {
+      "metadata": {
+        "cwe": "CWE-200: Information Exposure",
+        "description": "This app does not have capabilities to prevent tapjacking attacks. An attacker can hijack the user's taps and tricks him into performing some critical operations that he did not intend to.",
+        "masvs": "MSTG-PLATFORM-9",
+        "owasp-mobile": "M1: Improper Platform Usage",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05h-Testing-Platform-Interaction.md#testing-for-overlay-attacks-mstg-platform-9",
+        "severity": "INFO"
+      }
+    },
+    "android_logging": {
+      "files": [
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/BackStackRecord.java",
+          "match_lines": [
+            439,
+            443
+          ],
+          "match_position": [
+            25,
+            26
+          ],
+          "match_string": "                        Fragment r = op.removed.get(i);\n                        r.mBackStackNesting += amt;\n                        if (FragmentManagerImpl.DEBUG) {\n                            Log.v(TAG, \"Bump nesting of \" + r + \" to \" + r.mBackStackNesting);\n                        }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/BackStackRecord.java",
+          "match_lines": [
+            465,
+            465
+          ],
+          "match_position": [
+            13,
+            43
+          ],
+          "match_string": "            Log.v(TAG, \"Commit: \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/BackStackRecord.java",
+          "match_lines": [
+            483,
+            483
+          ],
+          "match_position": [
+            13,
+            40
+          ],
+          "match_string": "            Log.v(TAG, \"Run: \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/BackStackRecord.java",
+          "match_lines": [
+            497,
+            524
+          ],
+          "match_position": [
+            21,
+            22
+          ],
+          "match_string": "                    Fragment f2 = op.fragment;\n                    if (this.mManager.mAdded != null) {\n                        for (int i = 0; i < this.mManager.mAdded.size(); i++) {\n                            Fragment old = this.mManager.mAdded.get(i);\n                            if (FragmentManagerImpl.DEBUG) {\n                                Log.v(TAG, \"OP_REPLACE: adding=\" + f2 + \" old=\" + old);\n                            }\n                            if (f2 == null || old.mContainerId == f2.mContainerId) {\n                                if (old == f2) {\n                                    f2 = null;\n                                    op.fragment = null;\n                                } else {\n                                    if (op.removed == null) {\n                                        op.removed = new ArrayList<>();\n                                    }\n                                    op.removed.add(old);\n                                    old.mNextAnim = op.exitAnim;\n                                    if (this.mAddToBackStack) {\n                                        old.mBackStackNesting++;\n                                        if (FragmentManagerImpl.DEBUG) {\n                                            Log.v(TAG, \"Bump nesting of \" + old + \" to \" + old.mBackStackNesting);\n                                        }\n                                    }\n                                    this.mManager.removeFragment(old, this.mTransition, this.mTransitionStyle);\n                                }\n                            }\n                        }\n                    }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/BackStackRecord.java",
+          "match_lines": [
+            500,
+            503
+          ],
+          "match_position": [
+            29,
+            30
+          ],
+          "match_string": "                            Fragment old = this.mManager.mAdded.get(i);\n                            if (FragmentManagerImpl.DEBUG) {\n                                Log.v(TAG, \"OP_REPLACE: adding=\" + f2 + \" old=\" + old);\n                            }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/BackStackRecord.java",
+          "match_lines": [
+            500,
+            522
+          ],
+          "match_position": [
+            29,
+            30
+          ],
+          "match_string": "                            Fragment old = this.mManager.mAdded.get(i);\n                            if (FragmentManagerImpl.DEBUG) {\n                                Log.v(TAG, \"OP_REPLACE: adding=\" + f2 + \" old=\" + old);\n                            }\n                            if (f2 == null || old.mContainerId == f2.mContainerId) {\n                                if (old == f2) {\n                                    f2 = null;\n                                    op.fragment = null;\n                                } else {\n                                    if (op.removed == null) {\n                                        op.removed = new ArrayList<>();\n                                    }\n                                    op.removed.add(old);\n                                    old.mNextAnim = op.exitAnim;\n                                    if (this.mAddToBackStack) {\n                                        old.mBackStackNesting++;\n                                        if (FragmentManagerImpl.DEBUG) {\n                                            Log.v(TAG, \"Bump nesting of \" + old + \" to \" + old.mBackStackNesting);\n                                        }\n                                    }\n                                    this.mManager.removeFragment(old, this.mTransition, this.mTransitionStyle);\n                                }\n                            }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/BackStackRecord.java",
+          "match_lines": [
+            570,
+            570
+          ],
+          "match_position": [
+            13,
+            53
+          ],
+          "match_string": "            Log.v(TAG, \"popFromBackStack: \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/BackStackState.java",
+          "match_lines": [
+            104,
+            148
+          ],
+          "match_position": [
+            9,
+            10
+          ],
+          "match_string": "        BackStackRecord bse = new BackStackRecord(fm);\n        int pos = 0;\n        int num = 0;\n        while (pos < this.mOps.length) {\n            BackStackRecord.Op op = new BackStackRecord.Op();\n            int pos2 = pos + 1;\n            op.cmd = this.mOps[pos];\n            if (FragmentManagerImpl.DEBUG) {\n                Log.v(\"FragmentManager\", \"Instantiate \" + bse + \" op #\" + num + \" base fragment #\" + this.mOps[pos2]);\n            }\n            int pos3 = pos2 + 1;\n            int findex = this.mOps[pos2];\n            if (findex >= 0) {\n                Fragment f = fm.mActive.get(findex);\n                op.fragment = f;\n            } else {\n                op.fragment = null;\n            }\n            int pos4 = pos3 + 1;\n            op.enterAnim = this.mOps[pos3];\n            int pos5 = pos4 + 1;\n            op.exitAnim = this.mOps[pos4];\n            int pos6 = pos5 + 1;\n            op.popEnterAnim = this.mOps[pos5];\n            int pos7 = pos6 + 1;\n            op.popExitAnim = this.mOps[pos6];\n            int pos8 = pos7 + 1;\n            int N = this.mOps[pos7];\n            if (N > 0) {\n                op.removed = new ArrayList<>(N);\n                int i = 0;\n                while (i < N) {\n                    if (FragmentManagerImpl.DEBUG) {\n                        Log.v(\"FragmentManager\", \"Instantiate \" + bse + \" set remove fragment #\" + this.mOps[pos8]);\n                    }\n                    Fragment r = fm.mActive.get(this.mOps[pos8]);\n                    op.removed.add(r);\n                    i++;\n                    pos8++;\n                }\n            }\n            pos = pos8;\n            bse.addOp(op);\n            num++;\n        }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/BackStackState.java",
+          "match_lines": [
+            106,
+            148
+          ],
+          "match_position": [
+            9,
+            10
+          ],
+          "match_string": "        int num = 0;\n        while (pos < this.mOps.length) {\n            BackStackRecord.Op op = new BackStackRecord.Op();\n            int pos2 = pos + 1;\n            op.cmd = this.mOps[pos];\n            if (FragmentManagerImpl.DEBUG) {\n                Log.v(\"FragmentManager\", \"Instantiate \" + bse + \" op #\" + num + \" base fragment #\" + this.mOps[pos2]);\n            }\n            int pos3 = pos2 + 1;\n            int findex = this.mOps[pos2];\n            if (findex >= 0) {\n                Fragment f = fm.mActive.get(findex);\n                op.fragment = f;\n            } else {\n                op.fragment = null;\n            }\n            int pos4 = pos3 + 1;\n            op.enterAnim = this.mOps[pos3];\n            int pos5 = pos4 + 1;\n            op.exitAnim = this.mOps[pos4];\n            int pos6 = pos5 + 1;\n            op.popEnterAnim = this.mOps[pos5];\n            int pos7 = pos6 + 1;\n            op.popExitAnim = this.mOps[pos6];\n            int pos8 = pos7 + 1;\n            int N = this.mOps[pos7];\n            if (N > 0) {\n                op.removed = new ArrayList<>(N);\n                int i = 0;\n                while (i < N) {\n                    if (FragmentManagerImpl.DEBUG) {\n                        Log.v(\"FragmentManager\", \"Instantiate \" + bse + \" set remove fragment #\" + this.mOps[pos8]);\n                    }\n                    Fragment r = fm.mActive.get(this.mOps[pos8]);\n                    op.removed.add(r);\n                    i++;\n                    pos8++;\n                }\n            }\n            pos = pos8;\n            bse.addOp(op);\n            num++;\n        }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/BackStackState.java",
+          "match_lines": [
+            109,
+            113
+          ],
+          "match_position": [
+            13,
+            14
+          ],
+          "match_string": "            int pos2 = pos + 1;\n            op.cmd = this.mOps[pos];\n            if (FragmentManagerImpl.DEBUG) {\n                Log.v(\"FragmentManager\", \"Instantiate \" + bse + \" op #\" + num + \" base fragment #\" + this.mOps[pos2]);\n            }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/BackStackState.java",
+          "match_lines": [
+            130,
+            144
+          ],
+          "match_position": [
+            13,
+            14
+          ],
+          "match_string": "            int pos8 = pos7 + 1;\n            int N = this.mOps[pos7];\n            if (N > 0) {\n                op.removed = new ArrayList<>(N);\n                int i = 0;\n                while (i < N) {\n                    if (FragmentManagerImpl.DEBUG) {\n                        Log.v(\"FragmentManager\", \"Instantiate \" + bse + \" set remove fragment #\" + this.mOps[pos8]);\n                    }\n                    Fragment r = fm.mActive.get(this.mOps[pos8]);\n                    op.removed.add(r);\n                    i++;\n                    pos8++;\n                }\n            }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentActivity.java",
+          "match_lines": [
+            100,
+            100
+          ],
+          "match_position": [
+            17,
+            114
+          ],
+          "match_string": "                Log.w(TAG, \"Activity result fragment index out of range: 0x\" + Integer.toHexString(requestCode));"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentActivity.java",
+          "match_lines": [
+            105,
+            105
+          ],
+          "match_position": [
+            17,
+            115
+          ],
+          "match_string": "                Log.w(TAG, \"Activity result no fragment exists for index: 0x\" + Integer.toHexString(requestCode));"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentActivity.java",
+          "match_lines": [
+            165,
+            187
+          ],
+          "match_position": [
+            9,
+            10
+          ],
+          "match_string": "        String fname = attrs.getAttributeValue(null, \"class\");\n        TypedArray a = context.obtainStyledAttributes(attrs, FragmentTag.Fragment);\n        if (fname == null) {\n            fname = a.getString(0);\n        }\n        int id = a.getResourceId(1, -1);\n        String tag = a.getString(2);\n        a.recycle();\n        View parent = null;\n        int containerId = 0 != 0 ? parent.getId() : 0;\n        if (containerId == -1 && id == -1 && tag == null) {\n            throw new IllegalArgumentException(attrs.getPositionDescription() + \": Must specify unique android:id, android:tag, or have a parent with an id for \" + fname);\n        }\n        Fragment fragment = id != -1 ? this.mFragments.findFragmentById(id) : null;\n        if (fragment == null && tag != null) {\n            fragment = this.mFragments.findFragmentByTag(tag);\n        }\n        if (fragment == null && containerId != -1) {\n            fragment = this.mFragments.findFragmentById(containerId);\n        }\n        if (FragmentManagerImpl.DEBUG) {\n            Log.v(TAG, \"onCreateView: id=0x\" + Integer.toHexString(id) + \" fname=\" + fname + \" existing=\" + fragment);\n        }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentActivity.java",
+          "match_lines": [
+            170,
+            187
+          ],
+          "match_position": [
+            9,
+            10
+          ],
+          "match_string": "        int id = a.getResourceId(1, -1);\n        String tag = a.getString(2);\n        a.recycle();\n        View parent = null;\n        int containerId = 0 != 0 ? parent.getId() : 0;\n        if (containerId == -1 && id == -1 && tag == null) {\n            throw new IllegalArgumentException(attrs.getPositionDescription() + \": Must specify unique android:id, android:tag, or have a parent with an id for \" + fname);\n        }\n        Fragment fragment = id != -1 ? this.mFragments.findFragmentById(id) : null;\n        if (fragment == null && tag != null) {\n            fragment = this.mFragments.findFragmentByTag(tag);\n        }\n        if (fragment == null && containerId != -1) {\n            fragment = this.mFragments.findFragmentById(containerId);\n        }\n        if (FragmentManagerImpl.DEBUG) {\n            Log.v(TAG, \"onCreateView: id=0x\" + Integer.toHexString(id) + \" fname=\" + fname + \" existing=\" + fragment);\n        }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentActivity.java",
+          "match_lines": [
+            178,
+            187
+          ],
+          "match_position": [
+            9,
+            10
+          ],
+          "match_string": "        Fragment fragment = id != -1 ? this.mFragments.findFragmentById(id) : null;\n        if (fragment == null && tag != null) {\n            fragment = this.mFragments.findFragmentByTag(tag);\n        }\n        if (fragment == null && containerId != -1) {\n            fragment = this.mFragments.findFragmentById(containerId);\n        }\n        if (FragmentManagerImpl.DEBUG) {\n            Log.v(TAG, \"onCreateView: id=0x\" + Integer.toHexString(id) + \" fname=\" + fname + \" existing=\" + fragment);\n        }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            543,
+            543
+          ],
+          "match_position": [
+            17,
+            61
+          ],
+          "match_string": "                Log.v(TAG, \"Allocated fragment index \" + f);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            551,
+            551
+          ],
+          "match_position": [
+            17,
+            59
+          ],
+          "match_string": "                Log.v(TAG, \"Freeing fragment index \" + f);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            568,
+            568
+          ],
+          "match_position": [
+            13,
+            44
+          ],
+          "match_string": "            Log.v(TAG, \"add: \" + fragment);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            607,
+            607
+          ],
+          "match_position": [
+            13,
+            45
+          ],
+          "match_string": "            Log.v(TAG, \"hide: \" + fragment);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            627,
+            627
+          ],
+          "match_position": [
+            13,
+            45
+          ],
+          "match_string": "            Log.v(TAG, \"show: \" + fragment);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            647,
+            647
+          ],
+          "match_position": [
+            13,
+            47
+          ],
+          "match_string": "            Log.v(TAG, \"detach: \" + fragment);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            654,
+            654
+          ],
+          "match_position": [
+            25,
+            71
+          ],
+          "match_string": "                        Log.v(TAG, \"remove from detach: \" + fragment);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            669,
+            669
+          ],
+          "match_position": [
+            13,
+            47
+          ],
+          "match_string": "            Log.v(TAG, \"attach: \" + fragment);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            681,
+            681
+          ],
+          "match_position": [
+            21,
+            64
+          ],
+          "match_string": "                    Log.v(TAG, \"add from attach: \" + fragment);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            782,
+            785
+          ],
+          "match_position": [
+            17,
+            18
+          ],
+          "match_string": "                int index = this.mBackStackIndices.size();\n                if (DEBUG) {\n                    Log.v(TAG, \"Setting back stack index \" + index + \" to \" + bse);\n                }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            789,
+            792
+          ],
+          "match_position": [
+            13,
+            14
+          ],
+          "match_string": "            int index2 = this.mAvailBackStackIndices.remove(this.mAvailBackStackIndices.size() - 1).intValue();\n            if (DEBUG) {\n                Log.v(TAG, \"Adding back stack index \" + index2 + \" with \" + bse);\n            }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            803,
+            825
+          ],
+          "match_position": [
+            13,
+            14
+          ],
+          "match_string": "            int N = this.mBackStackIndices.size();\n            if (index < N) {\n                if (DEBUG) {\n                    Log.v(TAG, \"Setting back stack index \" + index + \" to \" + bse);\n                }\n                this.mBackStackIndices.set(index, bse);\n            } else {\n                while (N < index) {\n                    this.mBackStackIndices.add(null);\n                    if (this.mAvailBackStackIndices == null) {\n                        this.mAvailBackStackIndices = new ArrayList<>();\n                    }\n                    if (DEBUG) {\n                        Log.v(TAG, \"Adding available back stack index \" + N);\n                    }\n                    this.mAvailBackStackIndices.add(Integer.valueOf(N));\n                    N++;\n                }\n                if (DEBUG) {\n                    Log.v(TAG, \"Adding back stack index \" + index + \" with \" + bse);\n                }\n                this.mBackStackIndices.add(bse);\n            }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            816,
+            816
+          ],
+          "match_position": [
+            25,
+            78
+          ],
+          "match_string": "                        Log.v(TAG, \"Adding available back stack index \" + N);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            836,
+            836
+          ],
+          "match_position": [
+            17,
+            65
+          ],
+          "match_string": "                Log.v(TAG, \"Freeing back stack index \" + index);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            1020,
+            1032
+          ],
+          "match_position": [
+            13,
+            14
+          ],
+          "match_string": "            ArrayList<BackStackRecord> states = new ArrayList<>();\n            for (int i = this.mBackStack.size() - 1; i > index; i--) {\n                states.add(this.mBackStack.remove(i));\n            }\n            int LAST = states.size() - 1;\n            int i2 = 0;\n            while (i2 <= LAST) {\n                if (DEBUG) {\n                    Log.v(TAG, \"Popping back stack state: \" + states.get(i2));\n                }\n                states.get(i2).popFromBackStack(i2 == LAST);\n                i2++;\n            }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            1025,
+            1032
+          ],
+          "match_position": [
+            13,
+            14
+          ],
+          "match_string": "            int i2 = 0;\n            while (i2 <= LAST) {\n                if (DEBUG) {\n                    Log.v(TAG, \"Popping back stack state: \" + states.get(i2));\n                }\n                states.get(i2).popFromBackStack(i2 == LAST);\n                i2++;\n            }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            1028,
+            1028
+          ],
+          "match_position": [
+            21,
+            79
+          ],
+          "match_string": "                    Log.v(TAG, \"Popping back stack state: \" + states.get(i2));"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            1042,
+            1053
+          ],
+          "match_position": [
+            17,
+            18
+          ],
+          "match_string": "                Fragment f = this.mActive.get(i);\n                if (f != null && f.mRetainInstance) {\n                    if (fragments == null) {\n                        fragments = new ArrayList<>();\n                    }\n                    fragments.add(f);\n                    f.mRetaining = true;\n                    f.mTargetIndex = f.mTarget != null ? f.mTarget.mIndex : -1;\n                    if (DEBUG) {\n                        Log.v(TAG, \"retainNonConfig: keeping retained \" + f);\n                    }\n                }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            1051,
+            1051
+          ],
+          "match_position": [
+            25,
+            78
+          ],
+          "match_string": "                        Log.v(TAG, \"retainNonConfig: keeping retained \" + f);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            1116,
+            1144
+          ],
+          "match_position": [
+            13,
+            14
+          ],
+          "match_string": "            Fragment f = this.mActive.get(i);\n            if (f != null) {\n                if (f.mIndex < 0) {\n                    throwException(new IllegalStateException(\"Failure saving state: active \" + f + \" has cleared index: \" + f.mIndex));\n                }\n                haveFragments = true;\n                FragmentState fs = new FragmentState(f);\n                active[i] = fs;\n                if (f.mState > 0 && fs.mSavedFragmentState == null) {\n                    fs.mSavedFragmentState = saveFragmentBasicState(f);\n                    if (f.mTarget != null) {\n                        if (f.mTarget.mIndex < 0) {\n                            throwException(new IllegalStateException(\"Failure saving state: \" + f + \" has target not in fragment manager: \" + f.mTarget));\n                        }\n                        if (fs.mSavedFragmentState == null) {\n                            fs.mSavedFragmentState = new Bundle();\n                        }\n                        putFragment(fs.mSavedFragmentState, TARGET_STATE_TAG, f.mTarget);\n                        if (f.mTargetRequestCode != 0) {\n                            fs.mSavedFragmentState.putInt(TARGET_REQUEST_CODE_STATE_TAG, f.mTargetRequestCode);\n                        }\n                    }\n                } else {\n                    fs.mSavedFragmentState = f.mSavedFragmentState;\n                }\n                if (DEBUG) {\n                    Log.v(TAG, \"Saved state of \" + f + \": \" + fs.mSavedFragmentState);\n                }\n            }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            1122,
+            1143
+          ],
+          "match_position": [
+            17,
+            18
+          ],
+          "match_string": "                FragmentState fs = new FragmentState(f);\n                active[i] = fs;\n                if (f.mState > 0 && fs.mSavedFragmentState == null) {\n                    fs.mSavedFragmentState = saveFragmentBasicState(f);\n                    if (f.mTarget != null) {\n                        if (f.mTarget.mIndex < 0) {\n                            throwException(new IllegalStateException(\"Failure saving state: \" + f + \" has target not in fragment manager: \" + f.mTarget));\n                        }\n                        if (fs.mSavedFragmentState == null) {\n                            fs.mSavedFragmentState = new Bundle();\n                        }\n                        putFragment(fs.mSavedFragmentState, TARGET_STATE_TAG, f.mTarget);\n                        if (f.mTargetRequestCode != 0) {\n                            fs.mSavedFragmentState.putInt(TARGET_REQUEST_CODE_STATE_TAG, f.mTargetRequestCode);\n                        }\n                    }\n                } else {\n                    fs.mSavedFragmentState = f.mSavedFragmentState;\n                }\n                if (DEBUG) {\n                    Log.v(TAG, \"Saved state of \" + f + \": \" + fs.mSavedFragmentState);\n                }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            1189,
+            1192
+          ],
+          "match_position": [
+            25,
+            26
+          ],
+          "match_string": "                        Fragment f = nonConfig.get(i);\n                        if (DEBUG) {\n                            Log.v(TAG, \"restoreAllState: re-attaching retained \" + f);\n                        }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            1191,
+            1191
+          ],
+          "match_position": [
+            29,
+            87
+          ],
+          "match_string": "                            Log.v(TAG, \"restoreAllState: re-attaching retained \" + f);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            1213,
+            1216
+          ],
+          "match_position": [
+            25,
+            26
+          ],
+          "match_string": "                        Fragment f2 = fs2.instantiate(this.mActivity, this.mParent);\n                        if (DEBUG) {\n                            Log.v(TAG, \"restoreAllState: active #\" + i2 + \": \" + f2);\n                        }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            1225,
+            1225
+          ],
+          "match_position": [
+            29,
+            73
+          ],
+          "match_string": "                            Log.v(TAG, \"restoreAllState: avail #\" + i2);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            1232,
+            1240
+          ],
+          "match_position": [
+            25,
+            26
+          ],
+          "match_string": "                        Fragment f3 = nonConfig.get(i3);\n                        if (f3.mTargetIndex >= 0) {\n                            if (f3.mTargetIndex < this.mActive.size()) {\n                                f3.mTarget = this.mActive.get(f3.mTargetIndex);\n                            } else {\n                                Log.w(TAG, \"Re-attaching retained fragment \" + f3 + \" target no longer exists: \" + f3.mTargetIndex);\n                                f3.mTarget = null;\n                            }\n                        }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            1246,
+            1253
+          ],
+          "match_position": [
+            25,
+            26
+          ],
+          "match_string": "                        Fragment f4 = this.mActive.get(fms.mAdded[i4]);\n                        if (f4 == null) {\n                            throwException(new IllegalStateException(\"No instantiated fragment for index #\" + fms.mAdded[i4]));\n                        }\n                        f4.mAdded = true;\n                        if (DEBUG) {\n                            Log.v(TAG, \"restoreAllState: added #\" + i4 + \": \" + f4);\n                        }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            1265,
+            1271
+          ],
+          "match_position": [
+            25,
+            26
+          ],
+          "match_string": "                        BackStackRecord bse = fms.mBackStack[i5].instantiate(this);\n                        if (DEBUG) {\n                            Log.v(TAG, \"restoreAllState: back stack #\" + i5 + \" (index \" + bse.mIndex + \"): \" + bse);\n                            LogWriter logw = new LogWriter(TAG);\n                            PrintWriter pw = new PrintWriter(logw);\n                            bse.dump(\"  \", pw, false);\n                        }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentState.java",
+          "match_lines": [
+            68,
+            84
+          ],
+          "match_position": [
+            9,
+            10
+          ],
+          "match_string": "        this.mInstance = Fragment.instantiate(activity, this.mClassName, this.mArguments);\n        if (this.mSavedFragmentState != null) {\n            this.mSavedFragmentState.setClassLoader(activity.getClassLoader());\n            this.mInstance.mSavedFragmentState = this.mSavedFragmentState;\n        }\n        this.mInstance.setIndex(this.mIndex, parent);\n        this.mInstance.mFromLayout = this.mFromLayout;\n        this.mInstance.mRestored = true;\n        this.mInstance.mFragmentId = this.mFragmentId;\n        this.mInstance.mContainerId = this.mContainerId;\n        this.mInstance.mTag = this.mTag;\n        this.mInstance.mRetainInstance = this.mRetainInstance;\n        this.mInstance.mDetached = this.mDetached;\n        this.mInstance.mFragmentManager = activity.mFragments;\n        if (FragmentManagerImpl.DEBUG) {\n            Log.v(\"FragmentManager\", \"Instantiated fragment \" + this.mInstance);\n        }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentState.java",
+          "match_lines": [
+            83,
+            83
+          ],
+          "match_position": [
+            13,
+            81
+          ],
+          "match_string": "            Log.v(\"FragmentManager\", \"Instantiated fragment \" + this.mInstance);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentStatePagerAdapter.java",
+          "match_lines": [
+            150,
+            150
+          ],
+          "match_position": [
+            25,
+            66
+          ],
+          "match_string": "                        Log.w(TAG, \"Bad fragment at key \" + key);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            58,
+            58
+          ],
+          "match_position": [
+            21,
+            73
+          ],
+          "match_string": "                    Log.v(LoaderManagerImpl.TAG, \"  Starting: \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            78,
+            78
+          ],
+          "match_position": [
+            17,
+            70
+          ],
+          "match_string": "                Log.v(LoaderManagerImpl.TAG, \"  Retaining: \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            89,
+            89
+          ],
+          "match_position": [
+            21,
+            83
+          ],
+          "match_string": "                    Log.v(LoaderManagerImpl.TAG, \"  Finished Retaining: \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            112,
+            112
+          ],
+          "match_position": [
+            17,
+            69
+          ],
+          "match_string": "                Log.v(LoaderManagerImpl.TAG, \"  Stopping: \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            124,
+            124
+          ],
+          "match_position": [
+            17,
+            71
+          ],
+          "match_string": "                Log.v(LoaderManagerImpl.TAG, \"  Destroying: \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            131,
+            131
+          ],
+          "match_position": [
+            21,
+            73
+          ],
+          "match_string": "                    Log.v(LoaderManagerImpl.TAG, \"  Reseting: \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            164,
+            164
+          ],
+          "match_position": [
+            17,
+            73
+          ],
+          "match_string": "                Log.v(LoaderManagerImpl.TAG, \"onLoadComplete: \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            180,
+            190
+          ],
+          "match_position": [
+            13,
+            14
+          ],
+          "match_string": "            LoaderInfo pending = this.mPendingLoader;\n            if (pending != null) {\n                if (LoaderManagerImpl.DEBUG) {\n                    Log.v(LoaderManagerImpl.TAG, \"  Switching to pending loader: \" + pending);\n                }\n                this.mPendingLoader = null;\n                LoaderManagerImpl.this.mLoaders.put(this.mId, null);\n                destroy();\n                LoaderManagerImpl.this.installLoader(pending);\n                return;\n            }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            183,
+            183
+          ],
+          "match_position": [
+            21,
+            95
+          ],
+          "match_string": "                    Log.v(LoaderManagerImpl.TAG, \"  Switching to pending loader: \" + pending);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            331,
+            345
+          ],
+          "match_position": [
+            9,
+            10
+          ],
+          "match_string": "        LoaderInfo loaderInfoCreateAndInstallLoader = this.mLoaders.get(i);\n        if (DEBUG) {\n            Log.v(TAG, \"initLoader in \" + this + \": args=\" + bundle);\n        }\n        if (loaderInfoCreateAndInstallLoader == null) {\n            loaderInfoCreateAndInstallLoader = createAndInstallLoader(i, bundle, loaderCallbacks);\n            if (DEBUG) {\n                Log.v(TAG, \"  Created new loader \" + loaderInfoCreateAndInstallLoader);\n            }\n        } else {\n            if (DEBUG) {\n                Log.v(TAG, \"  Re-using existing loader \" + loaderInfoCreateAndInstallLoader);\n            }\n            loaderInfoCreateAndInstallLoader.mCallbacks = loaderCallbacks;\n        }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            336,
+            339
+          ],
+          "match_position": [
+            13,
+            14
+          ],
+          "match_string": "            loaderInfoCreateAndInstallLoader = createAndInstallLoader(i, bundle, loaderCallbacks);\n            if (DEBUG) {\n                Log.v(TAG, \"  Created new loader \" + loaderInfoCreateAndInstallLoader);\n            }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            338,
+            338
+          ],
+          "match_position": [
+            17,
+            88
+          ],
+          "match_string": "                Log.v(TAG, \"  Created new loader \" + loaderInfoCreateAndInstallLoader);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            342,
+            342
+          ],
+          "match_position": [
+            17,
+            94
+          ],
+          "match_string": "                Log.v(TAG, \"  Re-using existing loader \" + loaderInfoCreateAndInstallLoader);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            357,
+            399
+          ],
+          "match_position": [
+            9,
+            10
+          ],
+          "match_string": "        LoaderInfo loaderInfo = this.mLoaders.get(i);\n        if (DEBUG) {\n            Log.v(TAG, \"restartLoader in \" + this + \": args=\" + bundle);\n        }\n        if (loaderInfo != null) {\n            LoaderInfo loaderInfo2 = this.mInactiveLoaders.get(i);\n            if (loaderInfo2 != null) {\n                if (loaderInfo.mHaveData) {\n                    if (DEBUG) {\n                        Log.v(TAG, \"  Removing last inactive loader: \" + loaderInfo);\n                    }\n                    loaderInfo2.mDeliveredData = false;\n                    loaderInfo2.destroy();\n                    loaderInfo.mLoader.abandon();\n                    this.mInactiveLoaders.put(i, loaderInfo);\n                } else if (!loaderInfo.mStarted) {\n                    if (DEBUG) {\n                        Log.v(TAG, \"  Current loader is stopped; replacing\");\n                    }\n                    this.mLoaders.put(i, null);\n                    loaderInfo.destroy();\n                } else {\n                    if (loaderInfo.mPendingLoader != null) {\n                        if (DEBUG) {\n                            Log.v(TAG, \"  Removing pending loader: \" + loaderInfo.mPendingLoader);\n                        }\n                        loaderInfo.mPendingLoader.destroy();\n                        loaderInfo.mPendingLoader = null;\n                    }\n                    if (DEBUG) {\n                        Log.v(TAG, \"  Enqueuing as new pending loader\");\n                    }\n                    loaderInfo.mPendingLoader = createLoader(i, bundle, loaderCallbacks);\n                    return (Loader<D>) loaderInfo.mPendingLoader.mLoader;\n                }\n            } else {\n                if (DEBUG) {\n                    Log.v(TAG, \"  Making last loader inactive: \" + loaderInfo);\n                }\n                loaderInfo.mLoader.abandon();\n                this.mInactiveLoaders.put(i, loaderInfo);\n            }\n        }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            366,
+            366
+          ],
+          "match_position": [
+            25,
+            86
+          ],
+          "match_string": "                        Log.v(TAG, \"  Removing last inactive loader: \" + loaderInfo);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            381,
+            381
+          ],
+          "match_position": [
+            29,
+            99
+          ],
+          "match_string": "                            Log.v(TAG, \"  Removing pending loader: \" + loaderInfo.mPendingLoader);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            394,
+            394
+          ],
+          "match_position": [
+            21,
+            80
+          ],
+          "match_string": "                    Log.v(TAG, \"  Making last loader inactive: \" + loaderInfo);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            445,
+            445
+          ],
+          "match_position": [
+            13,
+            47
+          ],
+          "match_string": "            Log.v(TAG, \"Starting in \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            450,
+            450
+          ],
+          "match_position": [
+            13,
+            75
+          ],
+          "match_string": "            Log.w(TAG, \"Called doStart when already started: \" + this, e);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            461,
+            461
+          ],
+          "match_position": [
+            13,
+            47
+          ],
+          "match_string": "            Log.v(TAG, \"Stopping in \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            466,
+            466
+          ],
+          "match_position": [
+            13,
+            70
+          ],
+          "match_string": "            Log.w(TAG, \"Called doStop when not started: \" + this, e);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            477,
+            477
+          ],
+          "match_position": [
+            13,
+            48
+          ],
+          "match_string": "            Log.v(TAG, \"Retaining in \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            482,
+            482
+          ],
+          "match_position": [
+            13,
+            72
+          ],
+          "match_string": "            Log.w(TAG, \"Called doRetain when not started: \" + this, e);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            495,
+            495
+          ],
+          "match_position": [
+            17,
+            61
+          ],
+          "match_string": "                Log.v(TAG, \"Finished Retaining in \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            519,
+            519
+          ],
+          "match_position": [
+            17,
+            60
+          ],
+          "match_string": "                Log.v(TAG, \"Destroying Active in \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/LoaderManagerImpl.java",
+          "match_lines": [
+            526,
+            526
+          ],
+          "match_position": [
+            13,
+            58
+          ],
+          "match_string": "            Log.v(TAG, \"Destroying Inactive in \" + this);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/NavUtils.java",
+          "match_lines": [
+            36,
+            45
+          ],
+          "match_position": [
+            13,
+            14
+          ],
+          "match_string": "            String parentName = NavUtils.getParentActivityName(activity);\n            if (parentName != null) {\n                ComponentName target = new ComponentName(activity, parentName);\n                try {\n                    String grandparent = NavUtils.getParentActivityName(activity, target);\n                    parentIntent = grandparent == null ? IntentCompat.makeMainActivity(target) : new Intent().setComponent(target);\n                } catch (PackageManager.NameNotFoundException e) {\n                    Log.e(NavUtils.TAG, \"getParentActivityIntent: bad parentActivityName '\" + parentName + \"' in manifest\");\n                }\n            }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/NavUtils.java",
+          "match_lines": [
+            43,
+            43
+          ],
+          "match_position": [
+            21,
+            125
+          ],
+          "match_string": "                    Log.e(NavUtils.TAG, \"getParentActivityIntent: bad parentActivityName '\" + parentName + \"' in manifest\");"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/content/LocalBroadcastManager.java",
+          "match_lines": [
+            140,
+            147
+          ],
+          "match_position": [
+            13,
+            14
+          ],
+          "match_string": "            String type = intent.resolveTypeIfNeeded(this.mAppContext.getContentResolver());\n            Uri data = intent.getData();\n            String scheme = intent.getScheme();\n            Set<String> categories = intent.getCategories();\n            boolean debug = (intent.getFlags() & 8) != 0 ? true : DEBUG;\n            if (debug) {\n                Log.v(TAG, \"Resolving type \" + type + \" scheme \" + scheme + \" of intent \" + intent);\n            }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/content/LocalBroadcastManager.java",
+          "match_lines": [
+            142,
+            147
+          ],
+          "match_position": [
+            13,
+            14
+          ],
+          "match_string": "            String scheme = intent.getScheme();\n            Set<String> categories = intent.getCategories();\n            boolean debug = (intent.getFlags() & 8) != 0 ? true : DEBUG;\n            if (debug) {\n                Log.v(TAG, \"Resolving type \" + type + \" scheme \" + scheme + \" of intent \" + intent);\n            }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/content/LocalBroadcastManager.java",
+          "match_lines": [
+            148,
+            206
+          ],
+          "match_position": [
+            13,
+            14
+          ],
+          "match_string": "            ArrayList<ReceiverRecord> entries = this.mActions.get(intent.getAction());\n            if (entries != null) {\n                if (debug) {\n                    Log.v(TAG, \"Action list: \" + entries);\n                }\n                ArrayList<ReceiverRecord> receivers = null;\n                for (int i = 0; i < entries.size(); i++) {\n                    ReceiverRecord receiver = entries.get(i);\n                    if (debug) {\n                        Log.v(TAG, \"Matching against filter \" + receiver.filter);\n                    }\n                    if (receiver.broadcasting) {\n                        if (debug) {\n                            Log.v(TAG, \"  Filter's target already added\");\n                        }\n                    } else {\n                        int match = receiver.filter.match(action, type, scheme, data, categories, TAG);\n                        if (match >= 0) {\n                            if (debug) {\n                                Log.v(TAG, \"  Filter matched!  match=0x\" + Integer.toHexString(match));\n                            }\n                            if (receivers == null) {\n                                receivers = new ArrayList<>();\n                            }\n                            receivers.add(receiver);\n                            receiver.broadcasting = true;\n                        } else if (debug) {\n                            switch (match) {\n                                case -4:\n                                    reason = \"category\";\n                                    break;\n                                case -3:\n                                    reason = \"action\";\n                                    break;\n                                case -2:\n                                    reason = \"data\";\n                                    break;\n                                case -1:\n                                    reason = \"type\";\n                                    break;\n                                default:\n                                    reason = \"unknown reason\";\n                                    break;\n                            }\n                            Log.v(TAG, \"  Filter did not match: \" + reason);\n                        }\n                    }\n                }\n                if (receivers != null) {\n                    for (int i2 = 0; i2 < receivers.size(); i2++) {\n                        receivers.get(i2).broadcasting = DEBUG;\n                    }\n                    this.mPendingBroadcasts.add(new BroadcastRecord(intent, receivers));\n                    if (!this.mHandler.hasMessages(1)) {\n                        this.mHandler.sendEmptyMessage(1);\n                    }\n                    return true;\n                }\n            }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/content/LocalBroadcastManager.java",
+          "match_lines": [
+            151,
+            151
+          ],
+          "match_position": [
+            21,
+            59
+          ],
+          "match_string": "                    Log.v(TAG, \"Action list: \" + entries);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/content/LocalBroadcastManager.java",
+          "match_lines": [
+            155,
+            158
+          ],
+          "match_position": [
+            21,
+            22
+          ],
+          "match_string": "                    ReceiverRecord receiver = entries.get(i);\n                    if (debug) {\n                        Log.v(TAG, \"Matching against filter \" + receiver.filter);\n                    }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/content/LocalBroadcastManager.java",
+          "match_lines": [
+            157,
+            157
+          ],
+          "match_position": [
+            25,
+            82
+          ],
+          "match_string": "                        Log.v(TAG, \"Matching against filter \" + receiver.filter);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/content/LocalBroadcastManager.java",
+          "match_lines": [
+            164,
+            193
+          ],
+          "match_position": [
+            25,
+            26
+          ],
+          "match_string": "                        int match = receiver.filter.match(action, type, scheme, data, categories, TAG);\n                        if (match >= 0) {\n                            if (debug) {\n                                Log.v(TAG, \"  Filter matched!  match=0x\" + Integer.toHexString(match));\n                            }\n                            if (receivers == null) {\n                                receivers = new ArrayList<>();\n                            }\n                            receivers.add(receiver);\n                            receiver.broadcasting = true;\n                        } else if (debug) {\n                            switch (match) {\n                                case -4:\n                                    reason = \"category\";\n                                    break;\n                                case -3:\n                                    reason = \"action\";\n                                    break;\n                                case -2:\n                                    reason = \"data\";\n                                    break;\n                                case -1:\n                                    reason = \"type\";\n                                    break;\n                                default:\n                                    reason = \"unknown reason\";\n                                    break;\n                            }\n                            Log.v(TAG, \"  Filter did not match: \" + reason);\n                        }"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/content/LocalBroadcastManager.java",
+          "match_lines": [
+            167,
+            167
+          ],
+          "match_position": [
+            33,
+            104
+          ],
+          "match_string": "                                Log.v(TAG, \"  Filter matched!  match=0x\" + Integer.toHexString(match));"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/view/ViewPager.java",
+          "match_lines": [
+            454,
+            454
+          ],
+          "match_position": [
+            13,
+            99
+          ],
+          "match_string": "            Log.w(TAG, \"Requested offscreen page limit \" + limit + \" too small; defaulting to 1\");"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/AuthService.java",
+          "match_lines": [
+            153,
+            153
+          ],
+          "match_position": [
+            21,
+            88
+          ],
+          "match_string": "                    Log.e(AuthService.TAG, \"Error: unrecognized command: \" + msg.what);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/AuthService.java",
+          "match_lines": [
+            168,
+            168
+          ],
+          "match_position": [
+            17,
+            78
+          ],
+          "match_string": "                Log.e(AuthService.TAG, \"Unable to send message: \" + command);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/AuthServiceConnector.java",
+          "match_lines": [
+            72,
+            72
+          ],
+          "match_position": [
+            17,
+            67
+          ],
+          "match_string": "                Log.e(TAG, \"Unable to send message: \" + msg.what);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/CryptoService.java",
+          "match_lines": [
+            57,
+            57
+          ],
+          "match_position": [
+            13,
+            76
+          ],
+          "match_string": "            Log.e(TAG, \"ERROR: Error during encrytion: \" + e.getMessage());"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/CryptoService.java",
+          "match_lines": [
+            68,
+            68
+          ],
+          "match_position": [
+            13,
+            76
+          ],
+          "match_string": "            Log.e(TAG, \"ERROR: Error during decrytion: \" + e.getMessage());"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/CryptoService.java",
+          "match_lines": [
+            98,
+            98
+          ],
+          "match_position": [
+            21,
+            90
+          ],
+          "match_string": "                    Log.e(CryptoService.TAG, \"Error: unrecognized command: \" + msg.what);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/CryptoService.java",
+          "match_lines": [
+            113,
+            113
+          ],
+          "match_position": [
+            17,
+            80
+          ],
+          "match_string": "                Log.e(CryptoService.TAG, \"Unable to send message: \" + command);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/FileBackupProvider.java",
+          "match_lines": [
+            49,
+            49
+          ],
+          "match_position": [
+            13,
+            67
+          ],
+          "match_string": "            Log.w(TAG, \"Unrecognised code to open file: \" + mode);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/FileBackupProvider.java",
+          "match_lines": [
+            55,
+            55
+          ],
+          "match_position": [
+            13,
+            73
+          ],
+          "match_string": "            Log.e(TAG, \"ERROR: unable to open file: \" + e.getMessage());"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/MainLoginActivity.java",
+          "match_lines": [
+            79,
+            80
+          ],
+          "match_position": [
+            9,
+            64
+          ],
+          "match_string": "        this.workingPassword = this.entry.getText().toString();\n        Log.d(TAG, \"String enetered: \" + this.workingPassword);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/MainLoginActivity.java",
+          "match_lines": [
+            80,
+            80
+          ],
+          "match_position": [
+            9,
+            64
+          ],
+          "match_string": "        Log.d(TAG, \"String enetered: \" + this.workingPassword);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java",
+          "match_lines": [
+            63,
+            63
+          ],
+          "match_position": [
+            13,
+            76
+          ],
+          "match_string": "            Log.e(TAG, \"ERROR: Socket createion error: \" + e.getMessage());"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java",
+          "match_lines": [
+            135,
+            135
+          ],
+          "match_position": [
+            17,
+            91
+          ],
+          "match_string": "                Log.e(NetBackupHandler.TAG, \"Error during connection: \" + e.getMessage());"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java",
+          "match_lines": [
+            165,
+            165
+          ],
+          "match_position": [
+            17,
+            91
+          ],
+          "match_string": "                Log.e(NetBackupHandler.TAG, \"Error during connection: \" + e.getMessage());"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWList.java",
+          "match_lines": [
+            215,
+            215
+          ],
+          "match_position": [
+            17,
+            81
+          ],
+          "match_string": "                Log.e(TAG, \"unrecognised MSG_TYPE for finalisedEntry: \" + code);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/SettingsActivity.java",
+          "match_lines": [
+            314,
+            314
+          ],
+          "match_position": [
+            13,
+            95
+          ],
+          "match_string": "            Log.e(TAG, \"ERROR: Unable to read / process data from server: \" + e.getMessage());"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/ShortLoginActivity.java",
+          "match_lines": [
+            73,
+            74
+          ],
+          "match_position": [
+            9,
+            66
+          ],
+          "match_string": "        this.workingPIN = this.pwEntry.getText().toString();\n        Log.d(TAG, \"user has entered a pin: \" + this.workingPIN);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/ShortLoginActivity.java",
+          "match_lines": [
+            74,
+            74
+          ],
+          "match_position": [
+            9,
+            66
+          ],
+          "match_string": "        Log.d(TAG, \"user has entered a pin: \" + this.workingPIN);"
+        }
+      ],
+      "metadata": {
+        "cwe": "CWE-532: Insertion of Sensitive Information into Log File",
+        "description": "The App logs information. Please ensure that sensitive information is never logged.",
+        "masvs": "MSTG-STORAGE-3",
+        "owasp-mobile": "M1: Improper Platform Usage",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05d-Testing-Data-Storage.md#logs",
+        "severity": "INFO"
+      }
+    },
+    "android_prevent_screenshot": {
+      "metadata": {
+        "cwe": "CWE-200: Information Exposure",
+        "description": "This app does not have capabilities to prevent against Screenshots from Recent Task History/ Now On Tap etc.",
+        "masvs": "MSTG-STORAGE-9",
+        "owasp-mobile": "M2: Insecure Data Storage",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05d-Testing-Data-Storage.md#finding-sensitive-information-in-auto-generated-screenshots-mstg-storage-9",
+        "severity": "INFO"
+      }
+    },
+    "android_root_detection": {
+      "metadata": {
+        "cwe": "CWE-919: Weaknesses in Mobile Applications",
+        "description": "This app does not have root detection capabilities. Running a sensitive application on a rooted device questions the device integrity and affects users data.",
+        "masvs": "MSTG-RESILIENCE-1",
+        "owasp-mobile": "M8: Code Tampering",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05j-Testing-Resiliency-Against-Reverse-Engineering.md#testing-root-detection-mstg-resilience-1",
+        "severity": "INFO"
+      }
+    },
+    "android_safetynet_api": {
+      "metadata": {
+        "cwe": "CWE-353: Missing Support for Integrity Check",
+        "description": "This app does not uses SafetyNet Attestation API that provides cryptographically-signed attestation, assessing the device's integrity. This check helps to ensure that the servers are interacting with the genuine app running on a genuine Android device. ",
+        "masvs": "MSTG-RESILIENCE-1",
+        "owasp-mobile": "M8: Code Tampering",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05j-Testing-Resiliency-Against-Reverse-Engineering.md#testing-root-detection-mstg-resilience-1",
+        "severity": "INFO"
+      }
+    },
+    "hardcoded_api_key": {
+      "files": [
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/CryptoService.java",
+          "match_lines": [
+            17,
+            17
+          ],
+          "match_position": [
+            5,
+            65
+          ],
+          "match_string": "    public static final String KEY = \"com.mwr.example.sieve.KEY\";"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/Manifest.java",
+          "match_lines": [
+            7,
+            7
+          ],
+          "match_position": [
+            9,
+            81
+          ],
+          "match_string": "        public static final String READ_KEYS = \"com.mwr.example.sieve.READ_KEYS\";"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/Manifest.java",
+          "match_lines": [
+            8,
+            8
+          ],
+          "match_position": [
+            9,
+            83
+          ],
+          "match_string": "        public static final String WRITE_KEYS = \"com.mwr.example.sieve.WRITE_KEYS\";"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWList.java",
+          "match_lines": [
+            32,
+            32
+          ],
+          "match_position": [
+            5,
+            65
+          ],
+          "match_string": "    public static final String KEY = \"com.mwr.example.sieve.KEY\";"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWTable.java",
+          "match_lines": [
+            13,
+            13
+          ],
+          "match_position": [
+            5,
+            65
+          ],
+          "match_string": "    public static final String KEY_COLUMN_NAME_MAIN = \"Password\";"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWTable.java",
+          "match_lines": [
+            14,
+            14
+          ],
+          "match_position": [
+            5,
+            61
+          ],
+          "match_string": "    public static final String KEY_COLUMN_NAME_SHORT = \"pin\";"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWTable.java",
+          "match_lines": [
+            15,
+            15
+          ],
+          "match_position": [
+            5,
+            113
+          ],
+          "match_string": "    public static final String KEY_SQL_CREATE_ENTRIES = \"CREATE TABLE Key (Password TEXT PRIMARY KEY,pin TEXT )\";"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWTable.java",
+          "match_lines": [
+            16,
+            16
+          ],
+          "match_position": [
+            5,
+            54
+          ],
+          "match_string": "    public static final String KEY_TABLE_NAME = \"Key\";"
+        }
+      ],
+      "metadata": {
+        "cwe": "CWE-798: Use of Hard-coded Credentials",
+        "description": "A hardcoded Key is identified.",
+        "masvs": "MSTG-STORAGE-14",
+        "owasp-mobile": "M9: Reverse Engineering",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05d-Testing-Data-Storage.md#storing-a-key---example",
+        "severity": "WARNING"
+      }
+    },
+    "hardcoded_password": {
+      "files": [
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/AuthService.java",
+          "match_lines": [
+            31,
+            31
+          ],
+          "match_position": [
+            5,
+            75
+          ],
+          "match_string": "    public static final String PASSWORD = \"com.mwr.example.sieve.PASSWORD\";"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/CryptoService.java",
+          "match_lines": [
+            20,
+            20
+          ],
+          "match_position": [
+            5,
+            75
+          ],
+          "match_string": "    public static final String PASSWORD = \"com.mwr.example.sieve.PASSWORD\";"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/MainLoginActivity.java",
+          "match_lines": [
+            27,
+            27
+          ],
+          "match_position": [
+            5,
+            75
+          ],
+          "match_string": "    public static final String PASSWORD = \"com.mwr.example.sieve.PASSWORD\";"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWList.java",
+          "match_lines": [
+            232,
+            232
+          ],
+          "match_position": [
+            9,
+            109
+          ],
+          "match_string": "        int result = getContentResolver().delete(DBContentProvider.PASSWORDS_URI, \"_id = ?\", selectionArgs);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWList.java",
+          "match_lines": [
+            242,
+            242
+          ],
+          "match_position": [
+            9,
+            96
+          ],
+          "match_string": "        getContentResolver().delete(DBContentProvider.PASSWORDS_URI, \"_id = ?\", selectionArgs);"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWTable.java",
+          "match_lines": [
+            9,
+            9
+          ],
+          "match_position": [
+            5,
+            65
+          ],
+          "match_string": "    public static final String COLUMN_NAME_PASSWORD = \"password\";"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/SettingsActivity.java",
+          "match_lines": [
+            40,
+            40
+          ],
+          "match_position": [
+            5,
+            75
+          ],
+          "match_string": "    public static final String PASSWORD = \"com.mwr.example.sieve.PASSWORD\";"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/ShortLoginActivity.java",
+          "match_lines": [
+            19,
+            19
+          ],
+          "match_position": [
+            5,
+            75
+          ],
+          "match_string": "    public static final String PASSWORD = \"com.mwr.example.sieve.PASSWORD\";"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/WelcomeActivity.java",
+          "match_lines": [
+            14,
+            14
+          ],
+          "match_position": [
+            5,
+            67
+          ],
+          "match_string": "    public static final String PASS = \"com.mwr.example.sieve.PASS\";"
+        }
+      ],
+      "metadata": {
+        "cwe": "CWE-798: Use of Hard-coded Credentials",
+        "description": "A hardcoded password in plain text is identified.",
+        "masvs": "MSTG-STORAGE-14",
+        "owasp-mobile": "M9: Reverse Engineering",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05d-Testing-Data-Storage.md#storing-a-key---example",
+        "severity": "WARNING"
+      }
+    },
+    "hardcoded_username": {
+      "files": [
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/android/support/v4/app/FragmentManagerImpl.java",
+          "match_lines": [
+            51,
+            51
+          ],
+          "match_position": [
+            5,
+            76
+          ],
+          "match_string": "    static final String USER_VISIBLE_HINT_TAG = \"android:user_visible_hint\";"
+        },
+        {
+          "file_path": "/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWTable.java",
+          "match_lines": [
+            11,
+            11
+          ],
+          "match_position": [
+            5,
+            65
+          ],
+          "match_string": "    public static final String COLUMN_NAME_USERNAME = \"username\";"
+        }
+      ],
+      "metadata": {
+        "cwe": "CWE-798: Use of Hard-coded Credentials",
+        "description": "A hardcoded username in plain text is identified.",
+        "masvs": "MSTG-STORAGE-14",
+        "owasp-mobile": "M9: Reverse Engineering",
+        "reference": "https://github.com/MobSF/owasp-mstg/blob/master/Document/0x05d-Testing-Data-Storage.md#storing-a-key---example",
+        "severity": "WARNING"
+      }
+    }
+  }
+}

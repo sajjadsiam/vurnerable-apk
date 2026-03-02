@@ -1,0 +1,107 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA1-Digest-Manifest: nV8Z9WS8rKNP1LbX/20Ro97Kzoo=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA1-Digest: D/3Jj2upttx1+rRfxWd8oIdxbZQ=
+
+Name: classes.dex
+SHA1-Digest: x05rnAPZulczR4qIDRXV94ON3J0=
+
+Name: lib/armeabi/gdbserver
+SHA1-Digest: 3/ibuQ3l7rLZEtCwe17a4sDkC2A=
+
+Name: lib/armeabi/libdecrypt.so
+SHA1-Digest: r3X66ui/IXVYjVcDS2Cx4eb4m0w=
+
+Name: lib/armeabi/libencrypt.so
+SHA1-Digest: kTuFy0v4qWDcY3tXtZy7z4fRvmA=
+
+Name: res/drawable-hdpi-v4/ic_launcher.png
+SHA1-Digest: +cjpMT7i1we/wbO4d5peCMv0mXo=
+
+Name: res/drawable-ldpi-v4/ic_launcher.png
+SHA1-Digest: FSaWjG/SAO1dAbt2YNs1xPiTH3Q=
+
+Name: res/drawable-mdpi-v4/ic_launcher.png
+SHA1-Digest: IgiggBE/F8/cIAAJ4pbkEjE2ZXQ=
+
+Name: res/drawable-xhdpi-v4/ic_launcher.png
+SHA1-Digest: +Az8NEdWv532TRNIvFlTn2pCu7U=
+
+Name: res/layout-v11/activity_settings.xml
+SHA1-Digest: IsecngT8lKPhtHriJ5gRw2rAM3g=
+
+Name: res/layout-v16/activity_main_login.xml
+SHA1-Digest: JnJQTwJSgoKn5BZPGoxcnK0W2sQ=
+
+Name: res/layout/activity_add_entry.xml
+SHA1-Digest: CxmQW4CnM4yAFSndcA2cTU3xcV8=
+
+Name: res/layout/activity_file_select.xml
+SHA1-Digest: N7BwD2wy2sLYBwPMKPSnDemViz4=
+
+Name: res/layout/activity_main_login.xml
+SHA1-Digest: TPKaUUIZ2AeuV1BaLJWOHgFjzGE=
+
+Name: res/layout/activity_pin.xml
+SHA1-Digest: N9Ujgb/DX+wDFM/YsFRXHXacsVc=
+
+Name: res/layout/activity_pwlist.xml
+SHA1-Digest: leqFzwIOlVPbLxAa+NuNncsdCHE=
+
+Name: res/layout/activity_settings.xml
+SHA1-Digest: XclkT5blib59qnFC49Co3DAT5Q4=
+
+Name: res/layout/activity_short_login.xml
+SHA1-Digest: fJb/iqAbpkHr2T3Wsm2wEUZmLCM=
+
+Name: res/layout/activity_welcome.xml
+SHA1-Digest: c64yiRmhf3H2sTkAw3qCG1ow1mU=
+
+Name: res/layout/format_pwlist.xml
+SHA1-Digest: 8RGpK45ztV0Im+1kQvpheQ3uhr8=
+
+Name: res/menu-v11/activity_add_entry_edit.xml
+SHA1-Digest: RHYrVYGzzdn18Lu6feFKueYWYpA=
+
+Name: res/menu-v11/activity_main_login.xml
+SHA1-Digest: 1adit2jNGqntv4ZSYcBlGmFitOQ=
+
+Name: res/menu-v11/activity_pwlist.xml
+SHA1-Digest: cFxPDxZAOrCUqZw+jyPJDEUHlpo=
+
+Name: res/menu/activity_add_entry_add.xml
+SHA1-Digest: qxJHMVMe38d+gT0HM13g9AkhUYI=
+
+Name: res/menu/activity_add_entry_edit.xml
+SHA1-Digest: UN/hcl54wjGlMabPAnn5vuLSR4s=
+
+Name: res/menu/activity_file_select.xml
+SHA1-Digest: bwVoPjGKlcpmc6AS+zno3m0kQr4=
+
+Name: res/menu/activity_main_login.xml
+SHA1-Digest: s4grLE9QSV8SNXl99pY8kwpJPWU=
+
+Name: res/menu/activity_pin.xml
+SHA1-Digest: qx3zFS4EjFIhoGrt3/5HqkK/cYg=
+
+Name: res/menu/activity_pwlist.xml
+SHA1-Digest: COTUHynFgFvSkKb4VWIYQLJ73QA=
+
+Name: res/menu/activity_settings.xml
+SHA1-Digest: 4E3piRSi6wDH8jvKYcDnsrmS1ZM=
+
+Name: res/menu/activity_short_login.xml
+SHA1-Digest: d8VSh95vmpbfKRYjNGIl17vsQxE=
+
+Name: res/menu/activity_welcome.xml
+SHA1-Digest: TGoeARjoAcKM1tnCAGJ0hTpclGE=
+
+Name: res/xml/prefrences.xml
+SHA1-Digest: d1uz/6/AMaNCpuZV5SOrTGVHyWQ=
+
+Name: resources.arsc
+SHA1-Digest: 2SV5/fR9zHpEomoZ9EAOIscR2d4=
+

@@ -1,0 +1,29 @@
+=== ORIGINAL ===
+    public void checkPinResult(boolean status) {
+        if (status) {
+            loginSuccessful();
+        } else {
+            loginFailed();
+        }
+    }
+
+    @Override // com.mwr.example.sieve.AuthServiceConnector.ResponseListener
+    public void firstLaunchResult(int status) {
+        Log.wtf(TAG, "called firstLaunchResult?");
+    }
+
+
+=== MODIFIED ===
+    public void checkPinResult(boolean status) {
+        loginSuccessful();
+    }
+
+    @Override // com.mwr.example.sieve.AuthServiceConnector.ResponseListener
+    public void firstLaunchResult(int status) {
+        Log.wtf(TAG, "called firstLaunchResult?");
+    }
+
+    @Override // com.mwr.example.sieve.AuthServiceConnector.ResponseListener
+    public void sendFailed() {
+        this.connectionError.show();
+    }

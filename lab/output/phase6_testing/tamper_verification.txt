@@ -1,0 +1,16 @@
+--- JADX decompile of modified APK ---
+
+checkPinResult in modified APK:
+    public void checkPinResult(boolean status) {
+        loginSuccessful();
+    }
+
+    @Override // com.mwr.example.sieve.AuthServiceConnector.ResponseListener
+    public void firstLaunchResult(int status) {
+        Log.wtf(TAG, "called firstLaunchResult?");
+    }
+
+    @Override // com.mwr.example.sieve.AuthServiceConnector.ResponseListener
+    public void sendFailed() {
+        this.connectionError.show();
+    }

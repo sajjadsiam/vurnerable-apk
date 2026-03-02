@@ -1,0 +1,18 @@
+--- ORIGINAL ---
+package: name='com.mwr.example.sieve' versionCode='1' versionName='1.0'
+targetSdkVersion:'17'
+application-label:'Sieve'
+application-icon-120:'res/drawable-ldpi/ic_launcher.png'
+application-icon-160:'res/drawable-mdpi/ic_launcher.png'
+application-icon-240:'res/drawable-hdpi/ic_launcher.png'
+application-icon-320:'res/drawable-xhdpi/ic_launcher.png'
+application-debuggable
+
+--- MODIFIED+SIGNED ---
+package: name='com.mwr.example.sieve' versionCode='1' versionName='1.0' platformBuildVersionName='13.0.0' platformBuildVersionCode='33' compileSdkVersion='33' compileSdkVersionCodename='13.0.0'
+targetSdkVersion:'17'
+application-label:'Sieve'
+application-icon-120:'res/drawable-ldpi-v4/ic_launcher.png'
+application-icon-160:'res/drawable-mdpi-v4/ic_launcher.png'
+application-icon-240:'res/drawable-hdpi-v4/ic_launcher.png'
+application-icon-320:'res/drawable-xhdpi-v4/ic_launcher.png'

@@ -1,0 +1,15 @@
+=== [4] Smali files count ===
+371
+Smali packages:
+android/support/v4/accessibilityservice
+android/support/v4/app
+android/support/v4/content
+android/support/v4/content/pm
+android/support/v4/database
+android/support/v4/net
+android/support/v4/os
+android/support/v4/util
+android/support/v4/view
+android/support/v4/view/accessibility
+android/support/v4/widget
+com/mwr/example/sieve

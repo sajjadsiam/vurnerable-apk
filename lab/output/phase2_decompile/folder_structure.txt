@@ -1,0 +1,25 @@
+=== [1] Folder Structure ===
+decompiled/target_full
+decompiled/target_full/lib
+decompiled/target_full/lib/armeabi
+decompiled/target_full/original
+decompiled/target_full/original/META-INF
+decompiled/target_full/res
+decompiled/target_full/res/drawable-hdpi-v4
+decompiled/target_full/res/drawable-ldpi-v4
+decompiled/target_full/res/drawable-mdpi-v4
+decompiled/target_full/res/drawable-xhdpi-v4
+decompiled/target_full/res/layout
+decompiled/target_full/res/menu
+decompiled/target_full/res/values
+decompiled/target_full/res/values-large-v4
+decompiled/target_full/res/values-v11
+decompiled/target_full/res/values-v14
+decompiled/target_full/res/xml
+decompiled/target_full/smali
+decompiled/target_full/smali/android
+decompiled/target_full/smali/android/support
+decompiled/target_full/smali/android/support/v4
+decompiled/target_full/smali/com
+decompiled/target_full/smali/com/mwr
+decompiled/target_full/smali/com/mwr/example

@@ -1,0 +1,22 @@
+{
+    "package": "com.mwr.example.sieve",
+    "results": [
+        {
+            "name": "IP_Address",
+            "matches": [
+                "10.0.2.2"
+            ]
+        },
+        {
+            "name": "LinkFinder",
+            "matches": [
+                "\"/Keys\"",
+                "\"content://com.mwr.example.sieve.DBContentProvider/Keys\"",
+                "\"content://com.mwr.example.sieve.DBContentProvider/Passwords\"",
+                "\"content://com.mwr.example.sieve.FileBackupProvider\"",
+                "\"http://schemas.android.com/apk/res/android\"",
+                "\"http://xmlpull.org/v1/doc/features.html#process-namespaces\""
+            ]
+        }
+    ]
+}

@@ -1,0 +1,4 @@
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/DBParser.java:28:http://xmlpull.org/v1/doc/features.html
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/DBParser.java:36:http://xmlpull.org/v1/doc/features.html
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/DBParser.java:45:http://xmlpull.org/v1/doc/features.html
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/SettingsActivity.java:66:"10.0.2.2"

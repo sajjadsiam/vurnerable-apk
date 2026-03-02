@@ -1,0 +1,53 @@
+Security Architecture Review — com.mwr.example.sieve
+Date: Mon Mar  2 12:22:45 PM +06 2026
+==========================================================
+
+=== 1. CODE OBFUSCATION ===
+ProGuard/R8 enabled:
+Class names (checking for a/b/c pattern — short = obfuscated):
+AccessibilityDelegateCompatIcs.java
+AccessibilityDelegateCompat.java
+AccessibilityDelegateCompatJellyBean.java
+AccessibilityEventCompatIcs.java
+AccessibilityEventCompat.java
+AccessibilityManagerCompatIcs.java
+AccessibilityManagerCompat.java
+AccessibilityNodeInfoCompatIcs.java
+AccessibilityNodeInfoCompat.java
+AccessibilityNodeInfoCompatJellyBean.java
+AccessibilityNodeProviderCompat.java
+AccessibilityNodeProviderCompatJellyBean.java
+AccessibilityRecordCompatIcs.java
+AccessibilityRecordCompatIcsMr1.java
+AccessibilityRecordCompat.java
+AccessibilityRecordCompatJellyBean.java
+AccessibilityServiceInfoCompatIcs.java
+AccessibilityServiceInfoCompat.java
+ActivityCompatHoneycomb.java
+ActivityCompat.java
+
+=== 2. CERTIFICATE PINNING ===
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:17:import javax.net.ssl.TrustManager;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:18:import javax.net.ssl.X509TrustManager;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:44:        TrustManager tm = new X509TrustManager() { // from class: com.mwr.example.sieve.NetBackupHandler.1
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:45:            @Override // javax.net.ssl.X509TrustManager
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:49:            @Override // javax.net.ssl.X509TrustManager
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:50:            public void checkServerTrusted(X509Certificate[] chain, String authType) throws CertificateException {
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:53:            @Override // javax.net.ssl.X509TrustManager
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/NetBackupHandler.java:60:            context.init(new KeyManager[0], new TrustManager[]{tm}, new SecureRandom());
+
+=== 3. TAMPER DETECTION ===
+
+=== 4. PLAY INTEGRITY / SAFETYNET ===
+
+=== 5. ROOT DETECTION ===
+
+=== 6. ANTI-DEBUG ===
+
+=== 7. SECURE KEYSTORE ===
+
+=== 8. NETWORK SECURITY CONFIG ===
+(No entry = no network_security_config defined)
+
+=== 9. ALLOWBACKUP ===
+    <application android:allowBackup="true" android:debuggable="false" android:icon="@drawable/ic_launcher" android:label="@string/app_name" android:theme="@style/AppTheme">

@@ -1,0 +1,55 @@
+=== Raw queries (SQL injection risk) ===
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/AuthService.java:6:import android.content.ContentValues;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/AuthService.java:7:import android.content.CursorLoader;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/AuthService.java:9:import android.database.Cursor;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/AuthService.java:186:        Cursor c = new CursorLoader(this, DBContentProvider.KEYS_URI, projection, "Password = ?", selectionArgs, null).loadInBackground();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/AuthService.java:194:        Cursor c = new CursorLoader(this, DBContentProvider.KEYS_URI, projection, "pin = ?", selectionArgs, null).loadInBackground();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/AuthService.java:200:        ContentValues out = new ContentValues();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/AuthService.java:208:        ContentValues out = new ContentValues();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/AuthService.java:217:        Cursor c = new CursorLoader(this, DBContentProvider.KEYS_URI, projection, null, null, null).loadInBackground();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/AuthService.java:224:        Cursor c = new CursorLoader(this, DBContentProvider.KEYS_URI, projection, null, null, null).loadInBackground();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/AuthService.java:230:        Cursor c = new CursorLoader(this, DBContentProvider.KEYS_URI, projection, null, null, null).loadInBackground();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/DBContentProvider.java:5:import android.content.ContentValues;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/DBContentProvider.java:7:import android.database.Cursor;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/DBContentProvider.java:32:            int id = this.pwdb.getWritableDatabase().delete(PWTable.TABLE_NAME, selection, selectionArgs);
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/DBContentProvider.java:38:        int id2 = this.pwdb.getWritableDatabase().delete(PWTable.KEY_TABLE_NAME, selection, selectionArgs);
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/DBContentProvider.java:48:    public Uri insert(Uri in, ContentValues values) {
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/DBContentProvider.java:52:            id = this.pwdb.getWritableDatabase().insert(PWTable.TABLE_NAME, null, values);
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/DBContentProvider.java:54:            id = this.pwdb.getWritableDatabase().insert(PWTable.KEY_TABLE_NAME, null, values);
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/DBContentProvider.java:69:    public Cursor query(Uri in, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/DBContentProvider.java:77:        return queryBuilder.query(this.pwdb.getReadableDatabase(), projection, selection, selectionArgs, null, null, sortOrder);
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/DBContentProvider.java:81:    public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/DBContentProvider.java:84:            int r = this.pwdb.getWritableDatabase().update(PWTable.TABLE_NAME, values, selection, selectionArgs);
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/DBContentProvider.java:90:        int r2 = this.pwdb.getWritableDatabase().update(PWTable.KEY_TABLE_NAME, values, selection, selectionArgs);
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/FileBackupProvider.java:4:import android.content.ContentValues;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/FileBackupProvider.java:6:import android.database.Cursor;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/FileBackupProvider.java:31:    public Uri insert(Uri arg0, ContentValues arg1) {
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/FileBackupProvider.java:61:    public Cursor query(Uri arg0, String[] arg1, String arg2, String[] arg3, String arg4) {
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/FileBackupProvider.java:66:    public int update(Uri arg0, ContentValues arg1, String arg2, String[] arg3) {
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWDBHelper.java:6:import android.database.sqlite.SQLiteOpenHelper;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWDBHelper.java:9:public class PWDBHelper extends SQLiteOpenHelper {
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWDBHelper.java:14:        super(context, DATABASE_NAME, (SQLiteDatabase.CursorFactory) null, 1);
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWDBHelper.java:17:    @Override // android.database.sqlite.SQLiteOpenHelper
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWDBHelper.java:19:        db.execSQL(PWTable.SQL_CREATE_ENTRIES);
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWDBHelper.java:20:        db.execSQL(PWTable.KEY_SQL_CREATE_ENTRIES);
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWDBHelper.java:23:    @Override // android.database.sqlite.SQLiteOpenHelper
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWList.java:7:import android.content.ContentValues;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWList.java:8:import android.content.CursorLoader;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWList.java:11:import android.database.Cursor;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWList.java:15:import android.support.v4.widget.SimpleCursorAdapter;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWList.java:48:    private SimpleCursorAdapter adapter = null;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWList.java:58:        this.adapter = new SimpleCursorAdapter(this, android.R.layout.simple_list_item_2, null, new String[]{PWTable.COLUMN_NAME_SERVICE, PWTable.COLUMN_NAME_USERNAME}, new int[]{android.R.id.text1, android.R.id.text2}, 2);
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWList.java:199:        Cursor c = new CursorLoader(this, DBContentProvider.PASSWORDS_URI, null, null, null, PWTable.COLUMN_NAME_SERVICE).loadInBackground();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWList.java:200:        this.adapter.changeCursor(c);
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWList.java:221:        ContentValues out = new ContentValues();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWList.java:260:        Cursor c = this.adapter.getCursor();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/PWList.java:273:        Cursor c = this.adapter.getCursor();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/SettingsActivity.java:5:import android.content.ContentValues;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/SettingsActivity.java:6:import android.content.CursorLoader;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/SettingsActivity.java:9:import android.database.Cursor;
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/SettingsActivity.java:218:        Cursor k = new CursorLoader(this, DBContentProvider.KEYS_URI, null, null, null, null).loadInBackground();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/SettingsActivity.java:262:        Cursor c = new CursorLoader(this, DBContentProvider.PASSWORDS_URI, null, null, null, null).loadInBackground();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/SettingsActivity.java:263:        Cursor k = new CursorLoader(this, DBContentProvider.KEYS_URI, null, null, null, null).loadInBackground();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/SettingsActivity.java:286:        ContentValues out = new ContentValues();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/SettingsActivity.java:303:        ContentValues out = new ContentValues();
+/mnt/d/apk/lab/decompiled/target_jadx/sources/com/mwr/example/sieve/SettingsActivity.java:337:        ContentValues out = new ContentValues();

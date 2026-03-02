@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:versionCode="1"
+    android:versionName="1.0"
+    package="com.mwr.example.sieve">
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <permission
+        android:label="Allows reading of the Key in Sieve"
+        android:name="com.mwr.example.sieve.READ_KEYS"
+        android:protectionLevel="dangerous"/>
+    <permission
+        android:label="Allows editing of the Key in Sieve"
+        android:name="com.mwr.example.sieve.WRITE_KEYS"
+        android:protectionLevel="dangerous"/>
+    <uses-sdk
+        android:minSdkVersion="8"
+        android:targetSdkVersion="17"/>
+    <application
+        android:theme="@style/AppTheme"
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_launcher"
+        android:debuggable="true"
+        android:allowBackup="true">
+        <activity
+            android:label="@string/title_activity_file_select"
+            android:name="com.mwr.example.sieve.FileSelectActivity"
+            android:exported="true"
+            android:finishOnTaskLaunch="true"
+            android:clearTaskOnLaunch="true"
+            android:excludeFromRecents="true"/>
+        <activity
+            android:label="@string/app_name"
+            android:name="com.mwr.example.sieve.MainLoginActivity"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize|stateVisible">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity
+            android:label="@string/title_activity_pwlist"
+            android:name="com.mwr.example.sieve.PWList"
+            android:exported="true"
+            android:finishOnTaskLaunch="true"
+            android:clearTaskOnLaunch="true"
+            android:excludeFromRecents="true"/>
+        <activity
+            android:label="@string/title_activity_settings"
+            android:name="com.mwr.example.sieve.SettingsActivity"
+            android:finishOnTaskLaunch="true"
+            android:clearTaskOnLaunch="true"
+            android:excludeFromRecents="true"/>
+        <activity
+            android:label="@string/title_activity_add_entry"
+            android:name="com.mwr.example.sieve.AddEntryActivity"
+            android:finishOnTaskLaunch="true"
+            android:clearTaskOnLaunch="true"
+            android:excludeFromRecents="true"/>
+        <activity
+            android:label="@string/title_activity_short_login"
+            android:name="com.mwr.example.sieve.ShortLoginActivity"
+            android:finishOnTaskLaunch="true"
+            android:clearTaskOnLaunch="true"
+            android:excludeFromRecents="true"/>
+        <activity
+            android:label="@string/title_activity_welcome"
+            android:name="com.mwr.example.sieve.WelcomeActivity"
+            android:finishOnTaskLaunch="true"
+            android:clearTaskOnLaunch="true"
+            android:excludeFromRecents="true"/>
+        <activity
+            android:label="@string/title_activity_pin"
+            android:name="com.mwr.example.sieve.PINActivity"
+            android:finishOnTaskLaunch="true"
+            android:clearTaskOnLaunch="true"
+            android:excludeFromRecents="true"/>
+        <service
+            android:name="com.mwr.example.sieve.AuthService"
+            android:exported="true"
+            android:process=":remote"/>
+        <service
+            android:name="com.mwr.example.sieve.CryptoService"
+            android:exported="true"
+            android:process=":remote"/>
+        <provider
+            android:name="com.mwr.example.sieve.DBContentProvider"
+            android:exported="true"
+            android:multiprocess="true"
+            android:authorities="com.mwr.example.sieve.DBContentProvider">
+            <path-permission
+                android:readPermission="com.mwr.example.sieve.READ_KEYS"
+                android:writePermission="com.mwr.example.sieve.WRITE_KEYS"
+                android:path="/Keys"/>
+        </provider>
+        <provider
+            android:name="com.mwr.example.sieve.FileBackupProvider"
+            android:exported="true"
+            android:multiprocess="true"
+            android:authorities="com.mwr.example.sieve.FileBackupProvider"/>
+    </application>
+</manifest>
