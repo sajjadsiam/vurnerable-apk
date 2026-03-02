@@ -1,0 +1,4 @@
+=== SDK INFO ===
+package: name='com.android.insecurebankv2' versionCode='1' versionName='1.0' platformBuildVersionName='5.1.1-1819727' platformBuildVersionCode='22'
+sdkVersion:'15'
+targetSdkVersion:'22'
