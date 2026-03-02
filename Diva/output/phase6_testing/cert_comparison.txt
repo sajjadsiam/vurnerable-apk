@@ -1,0 +1,21 @@
+--- ORIGINAL cert ---
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Signer #1 certificate DN: CN=Android Debug, O=Android, C=US
+Signer #1 certificate SHA-256 digest: 35d7f7ad35dfb826b70fa4b73187ed478540e32c8b8c5653b86568029fcd5840
+Signer #1 key algorithm: RSA
+Signer #1 public key SHA-256 digest: 12aa87c885a8ca151f9e45b2f910aecccaef86efbadfb4227fe6813f650eb5eb
+
+--- MODIFIED cert ---
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Signer #1 certificate DN: CN=SecurityLab, OU=PenTest, O=Training, L=City, ST=State, C=US
+Signer #1 certificate SHA-256 digest: 891554aa069ade72fcb265e51046534f72ddb1074a31948586eb88215d80f013
+Signer #1 key algorithm: RSA
+Signer #1 public key SHA-256 digest: 0ae94d25d8bd643fcf61f31d93198346db4dcb3bbfb26ab0c7da25f854e69288

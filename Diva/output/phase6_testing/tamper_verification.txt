@@ -1,0 +1,3 @@
+--- JADX decompile of modified APK ---
+
+Checking HardcodeActivity in modified APK:

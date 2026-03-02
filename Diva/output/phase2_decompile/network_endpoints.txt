@@ -1,0 +1,6 @@
+=== URLs ===
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/APICreds2Activity.java:27:http://payatu.com
+
+=== IP Addresses ===
+
+=== Network calls ===

@@ -1,0 +1,2 @@
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InputValidation2URISchemeActivity.java:18:        wset.setJavaScriptEnabled(true);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InputValidation2URISchemeActivity.java:24:        wview.loadUrl(uriText.getText().toString());

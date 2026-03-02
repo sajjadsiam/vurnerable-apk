@@ -1,0 +1,91 @@
+Security Architecture Review — jakhar.aseem.diva (DIVA)
+Date: Mon Mar  2 03:02:34 PM +06 2026
+==========================================================
+
+=== 1. CODE OBFUSCATION ===
+ProGuard/R8 enabled:
+Class names (checking for a/b/c pattern — short = obfuscated):
+AccessControl1Activity.java
+AccessControl2Activity.java
+AccessControl3Activity.java
+AccessControl3NotesActivity.java
+APICreds2Activity.java
+APICredsActivity.java
+BuildConfig.java
+DivaJni.java
+Hardcode2Activity.java
+HardcodeActivity.java
+InputValidation2URISchemeActivity.java
+InputValidation3Activity.java
+InsecureDataStorage1Activity.java
+InsecureDataStorage2Activity.java
+InsecureDataStorage3Activity.java
+InsecureDataStorage4Activity.java
+LogActivity.java
+MainActivity.java
+NotesProvider.java
+R.java
+SQLInjectionActivity.java
+
+=== 2. CERTIFICATE PINNING ===
+
+=== 3. TAMPER DETECTION ===
+
+=== 4. PLAY INTEGRITY / SAFETYNET ===
+
+=== 5. ROOT DETECTION ===
+
+=== 6. ANTI-DEBUG ===
+
+=== 7. SECURE KEYSTORE ===
+
+=== 8. NETWORK SECURITY CONFIG ===
+(No entry = no network_security_config defined)
+
+=== 9. ALLOWBACKUP ===
+    <application android:allowBackup="true" android:debuggable="true" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:supportsRtl="true" android:theme="@style/AppTheme">
+
+=== 10. EXPORTED COMPONENTS ===
+        <activity android:label="@string/app_name" android:name="jakhar.aseem.diva.MainActivity" android:theme="@style/AppTheme.NoActionBar">
+        <activity android:label="@string/d1" android:name="jakhar.aseem.diva.LogActivity"/>
+        <activity android:label="@string/d2" android:name="jakhar.aseem.diva.HardcodeActivity"/>
+        <activity android:label="@string/d3" android:name="jakhar.aseem.diva.InsecureDataStorage1Activity"/>
+        <activity android:label="@string/d4" android:name="jakhar.aseem.diva.InsecureDataStorage2Activity"/>
+        <activity android:label="@string/d5" android:name="jakhar.aseem.diva.InsecureDataStorage3Activity"/>
+        <activity android:label="@string/d6" android:name="jakhar.aseem.diva.InsecureDataStorage4Activity"/>
+        <activity android:label="@string/d7" android:name="jakhar.aseem.diva.SQLInjectionActivity"/>
+        <activity android:label="@string/d8" android:name="jakhar.aseem.diva.InputValidation2URISchemeActivity"/>
+        <activity android:label="@string/d9" android:name="jakhar.aseem.diva.AccessControl1Activity"/>
+        <activity android:label="@string/apic_label" android:name="jakhar.aseem.diva.APICredsActivity">
+        <activity android:label="@string/d10" android:name="jakhar.aseem.diva.AccessControl2Activity"/>
+        <activity android:label="@string/apic2_label" android:name="jakhar.aseem.diva.APICreds2Activity">
+        <provider android:authorities="jakhar.aseem.diva.provider.notesprovider" android:enabled="true" android:exported="true" android:name="jakhar.aseem.diva.NotesProvider"/>
+        <activity android:label="@string/d11" android:name="jakhar.aseem.diva.AccessControl3Activity"/>
+        <activity android:label="@string/d12" android:name="jakhar.aseem.diva.Hardcode2Activity"/>
+        <activity android:label="@string/pnotes" android:name="jakhar.aseem.diva.AccessControl3NotesActivity"/>
+        <activity android:label="@string/d13" android:name="jakhar.aseem.diva.InputValidation3Activity"/>
+
+=== 11. DIVA SPECIFIC CHALLENGES (OWASP top 10 mobile) ===
+--- Insecure Data Storage ---
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage1Activity.java
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage2Activity.java
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage3Activity.java
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage4Activity.java
+
+--- Insecure Logging ---
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/LogActivity.java
+
+--- Hardcoded Secrets ---
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/Hardcode2Activity.java
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/HardcodeActivity.java
+
+--- Input Validation ---
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InputValidation2URISchemeActivity.java
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InputValidation3Activity.java
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java
+
+--- Access Control ---
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/AccessControl1Activity.java
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/AccessControl2Activity.java
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/AccessControl3Activity.java
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/AccessControl3NotesActivity.java

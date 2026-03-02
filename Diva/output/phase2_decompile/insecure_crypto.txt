@@ -1,0 +1,9 @@
+=== AES/ECB and weak modes ===
+
+=== Weak hash algorithms ===
+
+=== Hardcoded keys / IVs ===
+
+=== DES/Blowfish ===
+
+=== Insecure Random ===

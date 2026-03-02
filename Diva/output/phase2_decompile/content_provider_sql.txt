@@ -1,0 +1,43 @@
+=== ContentProvider usage ===
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/AccessControl3NotesActivity.java:32:            Cursor cr = getContentResolver().query(NotesProvider.CONTENT_URI, new String[]{"_id", "title", "note"}, null, null, null);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:3:import android.content.ContentProvider;
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:17:public class NotesProvider extends ContentProvider {
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:61:    @Override // android.content.ContentProvider
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:62:    public int delete(Uri uri, String selection, String[] selectionArgs) {
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:66:                count = this.mDB.delete(TABLE, selection, selectionArgs);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:70:                count = this.mDB.delete(TABLE, "_id = " + id + (!TextUtils.isEmpty(selection) ? " AND (" + selection + ')' : ""), selectionArgs);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:75:        getContext().getContentResolver().notifyChange(uri, null);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:79:    @Override // android.content.ContentProvider
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:91:    @Override // android.content.ContentProvider
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:92:    public Uri insert(Uri uri, ContentValues values) {
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:93:        long row = this.mDB.insert(TABLE, "", values);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:96:            getContext().getContentResolver().notifyChange(newUri, null);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:102:    @Override // android.content.ContentProvider
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:109:    @Override // android.content.ContentProvider
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:110:    public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:125:        Cursor cursor = queryBuilder.query(this.mDB, projection, selection, selectionArgs, null, null, sortOrder);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:126:        cursor.setNotificationUri(getContext().getContentResolver(), uri);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:130:    @Override // android.content.ContentProvider
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:131:    public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:135:                count = this.mDB.update(TABLE, values, selection, selectionArgs);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:138:                count = this.mDB.update(TABLE, values, "_id = " + uri.getLastPathSegment() + (!TextUtils.isEmpty(selection) ? " AND (" + selection + ')' : ""), selectionArgs);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:143:        getContext().getContentResolver().notifyChange(uri, null);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:36:            Cursor cr = this.mDB.rawQuery("SELECT * FROM sqliuser WHERE user = '" + srchtxt.getText().toString() + "'", null);
+
+=== Raw SQL (inject risk) ===
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage2Activity.java:21:            this.mDB.execSQL("CREATE TABLE IF NOT EXISTS myuser(user VARCHAR, password VARCHAR);");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage2Activity.java:32:            this.mDB.execSQL("INSERT INTO myuser VALUES ('" + usr.getText().toString() + "', '" + pwd.getText().toString() + "');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:45:            db.execSQL(NotesProvider.DROP_TBL_QRY);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:46:            db.execSQL(NotesProvider.CREATE_TBL_QRY);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:47:            db.execSQL("INSERT INTO notes(title,note) VALUES ('office', '10 Meetings. 5 Calls. Lunch with CEO');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:48:            db.execSQL("INSERT INTO notes(title,note) VALUES ('home', 'Buy toys for baby, Order dinner');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:49:            db.execSQL("INSERT INTO notes(title,note) VALUES ('holiday', 'Either Goa or Amsterdam');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:50:            db.execSQL("INSERT INTO notes(title,note) VALUES ('Expense', 'Spent too much on home theater');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:51:            db.execSQL("INSERT INTO notes(title,note) VALUES ('Exercise', 'Alternate days running');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:52:            db.execSQL("INSERT INTO notes(title,note) VALUES ('Weekend', 'b333333333333r');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:22:            this.mDB.execSQL("DROP TABLE IF EXISTS sqliuser;");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:23:            this.mDB.execSQL("CREATE TABLE IF NOT EXISTS sqliuser(user VARCHAR, password VARCHAR, credit_card VARCHAR);");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:24:            this.mDB.execSQL("INSERT INTO sqliuser VALUES ('admin', 'passwd123', '1234567812345678');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:25:            this.mDB.execSQL("INSERT INTO sqliuser VALUES ('diva', 'p@ssword', '1111222233334444');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:26:            this.mDB.execSQL("INSERT INTO sqliuser VALUES ('john', 'password123', '5555666677778888');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:36:            Cursor cr = this.mDB.rawQuery("SELECT * FROM sqliuser WHERE user = '" + srchtxt.getText().toString() + "'", null);

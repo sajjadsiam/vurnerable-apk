@@ -1,0 +1,35 @@
+=== DELIVERABLES CHECKLIST ===
+[OK]      decompiled/diva_full
+[OK]      decompiled/diva_jadx
+[OK]      decompiled/modified_jadx
+[OK]      apks/DivaApplication.apk
+[OK]      output/phase1_recon/AndroidManifest.xml
+[OK]      output/phase1_recon/metadata.txt
+[OK]      output/phase1_recon/exported_components.txt
+[OK]      output/phase1_recon/certificate_info.txt
+[OK]      output/phase1_recon/security_flags.txt
+[OK]      output/phase1_recon/permissions_all.txt
+[OK]      output/phase2_decompile/hardcoded_secrets.txt
+[OK]      output/phase2_decompile/insecure_crypto.txt
+[OK]      output/phase2_decompile/ssl_pinning.txt
+[OK]      output/phase2_decompile/root_detection.txt
+[OK]      output/phase2_decompile/data_storage.txt
+[OK]      output/phase2_decompile/webview_risks.txt
+[OK]      output/phase2_decompile/network_endpoints.txt
+[OK]      output/phase3_malware/ioc_list.txt
+[OK]      output/phase3_malware/malware_storage_leakage.txt
+[OK]      output/phase3_malware/malware_network.txt
+[OK]      output/phase4_automated/mobsfscan_results.json
+[OK]      output/phase4_automated/apkleaks_results.json
+[OK]      output/phase5_tamper/AndroidManifest.xml.bak
+[OK]      output/phase5_tamper/manifest_changes.diff
+[OK]      output/phase5_tamper/signature_verify.txt
+[OK]      output/phase6_testing/bypass_comparison.txt
+[OK]      output/phase6_testing/cert_comparison.txt
+[OK]      output/phase7_architecture/security_controls.txt
+[OK]      output/phase8_risk/risk_register.txt
+[OK]      modified/diva_modified_unsigned.apk
+[OK]      signed/diva_modified_signed.apk
+[OK]      test_keystore.jks
+
+Result: 32 present, 0 missing

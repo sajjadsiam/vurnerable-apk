@@ -1,0 +1,3 @@
+=== [6] Security Flags ===
+--- debuggable / allowBackup / usesCleartextTraffic / networkSecurityConfig ---
+    <application android:allowBackup="true" android:debuggable="true" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:supportsRtl="true" android:theme="@style/AppTheme">

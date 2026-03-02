@@ -1,0 +1,16 @@
+{
+    "package": "jakhar.aseem.diva",
+    "results": [
+        {
+            "name": "LinkFinder",
+            "matches": [
+                "\"/.uinfo.txt\"",
+                "\"activity_choser_model_history.xml\"",
+                "\"application/octet-stream\"",
+                "\"content://jakhar.aseem.diva.provider.notesprovider/notes\"",
+                "\"http://schemas.android.com/apk/res/android\"",
+                "\"share_history.xml\""
+            ]
+        }
+    ]
+}

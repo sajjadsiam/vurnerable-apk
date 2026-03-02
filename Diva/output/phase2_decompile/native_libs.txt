@@ -1,0 +1,11 @@
+=== .so files ===
+/mnt/d/vurnerable-apk/diva/decompiled/diva_full/lib/arm64-v8a/libdivajni.so
+/mnt/d/vurnerable-apk/diva/decompiled/diva_full/lib/armeabi/libdivajni.so
+/mnt/d/vurnerable-apk/diva/decompiled/diva_full/lib/armeabi-v7a/libdivajni.so
+/mnt/d/vurnerable-apk/diva/decompiled/diva_full/lib/mips/libdivajni.so
+/mnt/d/vurnerable-apk/diva/decompiled/diva_full/lib/mips64/libdivajni.so
+/mnt/d/vurnerable-apk/diva/decompiled/diva_full/lib/x86/libdivajni.so
+/mnt/d/vurnerable-apk/diva/decompiled/diva_full/lib/x86_64/libdivajni.so
+
+=== System.loadLibrary / System.load calls ===
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/DivaJni.java:12:        System.loadLibrary(soName);

@@ -1,0 +1,39 @@
+=== [8] Certificate Info ===
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): false
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Android Debug, O=Android, C=US
+Signer #1 certificate SHA-256 digest: 35d7f7ad35dfb826b70fa4b73187ed478540e32c8b8c5653b86568029fcd5840
+Signer #1 certificate SHA-1 digest: ae4ead5aeaba4e9e4fc928e7c7f7fd459f008031
+Signer #1 certificate MD5 digest: d620162ac34ee974d7fd3a1862e7e4df
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 12aa87c885a8ca151f9e45b2f910aecccaef86efbadfb4227fe6813f650eb5eb
+Signer #1 public key SHA-1 digest: 866628414b1cd1d243c501ea91d3d120be059dae
+Signer #1 public key MD5 digest: 6632f4b7d6156dc19f8fba7732c8047b
+=== [9] JAR signing (v1) ===
+
+ m  ?   6560 Thu Dec 31 15:59:12 BDT 2015 AndroidManifest.xml
+ m  ?    396 Thu Dec 31 15:59:12 BDT 2015 res/anim/abc_fade_in.xml
+ m  ?    396 Thu Dec 31 15:59:12 BDT 2015 res/anim/abc_fade_out.xml
+ m  ?    860 Thu Dec 31 15:59:12 BDT 2015 res/anim/abc_grow_fade_in_from_bottom.xml
+ m  ?    512 Thu Dec 31 15:59:12 BDT 2015 res/anim/abc_popup_enter.xml
+ m  ?    512 Thu Dec 31 15:59:12 BDT 2015 res/anim/abc_popup_exit.xml
+ m  ?    860 Thu Dec 31 15:59:12 BDT 2015 res/anim/abc_shrink_fade_out_from_bottom.xml
+ m  ?    400 Thu Dec 31 15:59:12 BDT 2015 res/anim/abc_slide_in_bottom.xml
+ m  ?    400 Thu Dec 31 15:59:12 BDT 2015 res/anim/abc_slide_in_top.xml
+ m  ?    400 Thu Dec 31 15:59:12 BDT 2015 res/anim/abc_slide_out_bottom.xml
+ m  ?    400 Thu Dec 31 15:59:12 BDT 2015 res/anim/abc_slide_out_top.xml
+ m  ?    688 Thu Dec 31 15:59:12 BDT 2015 res/anim/design_fab_in.xml
+ m  ?    688 Thu Dec 31 15:59:12 BDT 2015 res/anim/design_fab_out.xml
+ m  ?    320 Thu Dec 31 15:59:12 BDT 2015 res/anim/design_snackbar_in.xml
+ m  ?    320 Thu Dec 31 15:59:12 BDT 2015 res/anim/design_snackbar_out.xml
+ m  ?    472 Thu Dec 31 15:59:12 BDT 2015 res/color-v11/abc_background_cache_hint_selector_material_dark.xml
+ m  ?    472 Thu Dec 31 15:59:12 BDT 2015 res/color-v11/abc_background_cache_hint_selector_material_light.xml
+ m  ?    548 Thu Dec 31 15:59:12 BDT 2015 res/color-v23/abc_color_highlight_material.xml
+ m  ?    344 Thu Dec 31 15:59:12 BDT 2015 res/color/abc_background_cache_hint_selector_material_dark.xml

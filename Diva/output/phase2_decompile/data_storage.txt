@@ -1,0 +1,51 @@
+=== SharedPreferences ===
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/AccessControl3Activity.java:4:import android.content.SharedPreferences;
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/AccessControl3Activity.java:19:        SharedPreferences spref = PreferenceManager.getDefaultSharedPreferences(this);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/AccessControl3Activity.java:28:        SharedPreferences spref = PreferenceManager.getDefaultSharedPreferences(this);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/AccessControl3Activity.java:29:        SharedPreferences.Editor spedit = spref.edit();
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/AccessControl3Activity.java:37:        spedit.putString(getString(R.string.pkey), pin);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/AccessControl3NotesActivity.java:3:import android.content.SharedPreferences;
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/AccessControl3NotesActivity.java:27:        SharedPreferences spref = PreferenceManager.getDefaultSharedPreferences(this);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage1Activity.java:3:import android.content.SharedPreferences;
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage1Activity.java:20:        SharedPreferences spref = PreferenceManager.getDefaultSharedPreferences(this);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage1Activity.java:21:        SharedPreferences.Editor spedit = spref.edit();
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage1Activity.java:24:        spedit.putString("user", usr.getText().toString());
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage1Activity.java:25:        spedit.putString("password", pwd.getText().toString());
+
+=== SQLite Database ===
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage2Activity.java:4:import android.database.sqlite.SQLiteDatabase;
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage2Activity.java:14:    private SQLiteDatabase mDB;
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage2Activity.java:20:            this.mDB = openOrCreateDatabase("ids2", 0, null);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage2Activity.java:21:            this.mDB.execSQL("CREATE TABLE IF NOT EXISTS myuser(user VARCHAR, password VARCHAR);");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage2Activity.java:32:            this.mDB.execSQL("INSERT INTO myuser VALUES ('" + usr.getText().toString() + "', '" + pwd.getText().toString() + "');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:5:import android.content.ContentValues;
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:10:import android.database.sqlite.SQLiteDatabase;
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:29:    SQLiteDatabase mDB;
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:40:            super(context, NotesProvider.DBNAME, (SQLiteDatabase.CursorFactory) null, 1);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:44:        public void onCreate(SQLiteDatabase db) throws SQLException {
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:45:            db.execSQL(NotesProvider.DROP_TBL_QRY);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:46:            db.execSQL(NotesProvider.CREATE_TBL_QRY);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:47:            db.execSQL("INSERT INTO notes(title,note) VALUES ('office', '10 Meetings. 5 Calls. Lunch with CEO');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:48:            db.execSQL("INSERT INTO notes(title,note) VALUES ('home', 'Buy toys for baby, Order dinner');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:49:            db.execSQL("INSERT INTO notes(title,note) VALUES ('holiday', 'Either Goa or Amsterdam');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:50:            db.execSQL("INSERT INTO notes(title,note) VALUES ('Expense', 'Spent too much on home theater');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:51:            db.execSQL("INSERT INTO notes(title,note) VALUES ('Exercise', 'Alternate days running');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:52:            db.execSQL("INSERT INTO notes(title,note) VALUES ('Weekend', 'b333333333333r');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:56:        public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) throws SQLException {
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:92:    public Uri insert(Uri uri, ContentValues values) {
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:105:        this.mDB = dbHelper.getWritableDatabase();
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/NotesProvider.java:131:    public int update(Uri uri, ContentValues values, String selection, String[] selectionArgs) {
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:5:import android.database.sqlite.SQLiteDatabase;
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:15:    private SQLiteDatabase mDB;
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:21:            this.mDB = openOrCreateDatabase("sqli", 0, null);
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:22:            this.mDB.execSQL("DROP TABLE IF EXISTS sqliuser;");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:23:            this.mDB.execSQL("CREATE TABLE IF NOT EXISTS sqliuser(user VARCHAR, password VARCHAR, credit_card VARCHAR);");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:24:            this.mDB.execSQL("INSERT INTO sqliuser VALUES ('admin', 'passwd123', '1234567812345678');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:25:            this.mDB.execSQL("INSERT INTO sqliuser VALUES ('diva', 'p@ssword', '1111222233334444');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:26:            this.mDB.execSQL("INSERT INTO sqliuser VALUES ('john', 'password123', '5555666677778888');");
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/SQLInjectionActivity.java:36:            Cursor cr = this.mDB.rawQuery("SELECT * FROM sqliuser WHERE user = '" + srchtxt.getText().toString() + "'", null);
+
+=== External Storage ===
+/mnt/d/vurnerable-apk/diva/decompiled/diva_jadx/sources/jakhar/aseem/diva/InsecureDataStorage4Activity.java:24:        File sdir = Environment.getExternalStorageDirectory();
+
+=== File operations ===

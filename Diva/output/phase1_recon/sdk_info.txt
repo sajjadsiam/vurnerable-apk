@@ -1,0 +1,4 @@
+=== [3] SDK Info ===
+package: name='jakhar.aseem.diva' versionCode='1' versionName='1.0' platformBuildVersionName='6.0-2166767' platformBuildVersionCode='23'
+sdkVersion:'15'
+targetSdkVersion:'23'

@@ -1,0 +1,5 @@
+=== Original APK security flags (aapt) ===
+application-debuggable
+
+=== Modified+Signed APK security flags (aapt) ===
+application-debuggable
